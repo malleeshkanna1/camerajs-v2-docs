@@ -1,0 +1,24 @@
+{
+  "name": "camera-slideshow-demo",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "npm run build:library && vite build",
+    "build:static": "npm run build && node scripts/prerender.mjs",
+    "build:library": "esbuild camera/camera.js --minify --format=esm --legal-comments=inline --outfile=camera/camera.min.js && esbuild camera/camera.css --minify --legal-comments=inline --outfile=camera/camera.min.css",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "camera-js": "file:./camera",
+    "highlight.js": "^11.12.0",
+    "lucide-react": "^1.86.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.12",
+    "vite": "^6.0.0"
+  }
+}

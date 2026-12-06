@@ -1,0 +1,371 @@
+# Camera V2
+
+> Camera V2 is a responsive, framework-neutral image slideshow library implemented in Vanilla JavaScript. It recreates the CameraJS slideshow experience without a jQuery runtime dependency.
+
+## AI-ready usage notes
+
+- Treat the configuration table and TypeScript declarations shipped with the library as the supported API.
+- The package default JavaScript import resolves to camera.min.js. Import a Camera stylesheet separately.
+- A slideshow host contains one direct child div per slide. Each slide image is read from data-src or the first descendant img src.
+- For search-friendly, server-rendered markup, prefer a real img src with descriptive alt text in each slide. data-src is also supported when needed.
+- Options are passed to Camera(target, options). Callback hooks are options; there is no custom DOM event API.
+- Camera uses zero-based indexes in methods and callbacks. It wraps next and previous navigation around the ends.
+- A CSS width option does not exist. The component fills its containing block; set width on a wrapper in application CSS.
+- Do not assume that every legacy CameraJS or jQuery plugin option is present in Camera V2. Use the options documented below.
+
+## Installation and imports
+
+Install from npm:
+
+~~~~sh
+npm install camera-js
+~~~~
+
+ES module usage:
+
+~~~~js
+import Camera from 'camera-js';
+import 'camera-js/camera.css';
+
+const slideshow = Camera('#gallery', {
+  fx: 'mosaic',
+  thumbnails: true
+});
+~~~~
+
+The package also exports camera-js/camera.min.css. The default JavaScript package entry is minified. The published files include camera.js, camera.min.js, camera.css, and camera.min.css. In the project repository, npm run build:library regenerates the minified JavaScript and CSS from their readable source files.
+
+Use from a CDN with a native browser module:
+
+~~~~html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/camera-js@2.0.0/camera.min.css">
+
+<div class="camera_wrap" id="gallery" aria-label="Coastal and mountain landscapes">
+  <div data-thumb="/images/coast-thumb.jpg">
+    <img src="/images/coast.jpg" alt="Rocky coastline in warm evening light" fetchpriority="high">
+  </div>
+  <div data-thumb="/images/mountain-thumb.jpg">
+    <img src="/images/mountain.jpg" alt="Mountain lake beneath a clear morning sky" loading="lazy">
+  </div>
+</div>
+
+<script type="module">
+  import Camera from 'https://cdn.jsdelivr.net/npm/camera-js@2.0.0/camera.min.js';
+  const slideshow = Camera('#gallery', { fx: 'random' });
+</script>
+~~~~
+
+The CDN example uses the camera-js package's version 2.0.0 URL. Pin the version used by an application rather than relying on an unversioned URL.
+
+## Markup and slide data
+
+The host can be any element. Camera adds the camera_wrap class and builds its stage, content, controls, pagination, thumbnail rail, loader, and status element inside it.
+
+~~~~html
+<div class="camera_wrap" id="gallery" aria-label="Travel photographs">
+  <div
+    data-thumb="/images/coast-thumb.jpg"
+    data-link="https://example.com/coast"
+    data-target="_blank"
+  >
+    <img src="/images/coast.jpg" alt="Evening light over the coast" fetchpriority="high">
+    <div class="camera_caption">
+      <div><h2>Open water</h2><p>A caption styled by the application.</p></div>
+    </div>
+  </div>
+  <div data-thumb="/images/mountains-thumb.jpg">
+    <img src="/images/mountains.jpg" alt="Mountain lake" loading="lazy">
+  </div>
+</div>
+~~~~
+
+Each direct child div of the host is treated as one slide. A slide image URL is read from data-src; when it is absent Camera reads src from the first descendant img. The server-delivered img markup gives crawlers an image URL and alt text before Camera initializes, and remains a basic static image fallback when JavaScript does not run. A missing or failed URL triggers the load-failure callback and the image-unavailable state.
+
+Supported slide attributes:
+
+| Attribute | Meaning |
+|---|---|
+| data-src | Main image URL. |
+| data-thumb | Thumbnail URL; falls back to data-src. |
+| data-alt | Image alternative text; falls back to the first descendant img alt, then “Slide N”. |
+| data-link | Optional link destination covering the slide content. |
+| data-target | Link target. Defaults to _blank when data-link is present. For _blank Camera adds rel=noopener noreferrer. |
+| data-box | Copied to the generated link as its data-box attribute. Camera itself does not implement a lightbox. |
+| data-alignment | Per-slide image focal point; uses the alignment values below. |
+| data-portrait | true fits the image with contain; false uses cover. Overrides the portrait option for that slide. |
+| data-fx | Per-slide transition name, random, or comma-separated names. |
+| data-mobile-fx | Per-slide mobile transition override. |
+| data-easing | Per-slide easing override. |
+| data-mobile-easing | Per-slide mobile easing override. |
+| data-slide-on | Per-slide next, prev, or random transition direction. |
+| data-time | Per-slide display time in milliseconds. |
+| data-trans-period | Per-slide transition duration in milliseconds. |
+| data-video | Set to hide to wait for the viewer to press the caption’s Play video button. Otherwise Camera activates the iframe when its slide becomes active and adds autoplay=1 to YouTube, Vimeo, and Dailymotion URLs. |
+
+Camera copies a .camera_caption element into the slide caption layer. When a slide has an iframe, Camera creates a Play video button inside the caption (and creates a caption if needed). Put the iframe URL in its data-src to keep it unloaded until playback. Camera pauses the slideshow while video plays and shows a Close button at the upper-right of the video. Close stops and clears the iframe, returning to the slide image and caption; autoplay resumes only if the slideshow was playing before the video started. When a different slide is selected, Camera also clears the iframe source and restores the caption and Play button. It creates the iframe with a title, allow attributes, and fullscreen support. For YouTube, Vimeo, and Dailymotion URLs Camera adds autoplay=1 when activating the iframe; playback behavior for other embed providers depends on that provider.
+
+## Initialization and lifecycle
+
+Camera accepts a CSS selector, one Element, or an iterable of Elements. A selector matching one element returns one CameraSlideshow instance; a selector matching multiple elements or an iterable returns an array. A selector matching no elements returns an empty array. Calling Camera again for an already initialized element returns the existing instance.
+
+The third argument is an optional initialization callback. It is called with this set to the host element and receives the instance after the first slide's image load attempt and initial display transition.
+
+~~~~js
+const gallery = Camera(document.querySelector('#gallery'), options, function (instance) {
+  console.log('Ready at slide', instance.currentIndex);
+});
+~~~~
+
+Camera requires at least one direct child div slide. The class constructor also requires an Element. Camera builds the initial slide after loading its image; onLoaded reports success or failure. Initial display uses a simpleFade transition from index -1 to index 0 and invokes the transition callbacks.
+
+The instance stores element, options, currentIndex, and isPlaying. Initialization is asynchronous internally; methods can be called on the returned instance, but a goTo request is ignored while a transition is already running. It is not queued.
+
+## API
+
+| API | Return | Behavior |
+|---|---|---|
+| Camera(target, options?, callback?) | CameraSlideshow or CameraSlideshow[] | Create or retrieve slideshow instance(s). |
+| next() | Promise<void> | Go to the next slide, wrapping at the end. |
+| prev() | Promise<void> | Go to the previous slide, wrapping at the beginning. |
+| goTo(index) | Promise<void> | Go to a zero-based slide index; values wrap modulo slide count. |
+| play() | void | Start autoplay and mark playback as user-controlled until responsive auto-play settings are reset. |
+| pause() | void | Stop autoplay and mark playback as user-controlled until responsive auto-play settings are reset. |
+| setOptions(options) | this | Merge and apply runtime options. |
+| update(options) | this | Alias for setOptions. |
+| scrollThumbs(direction) | void | Scroll the thumbnail strip; positive moves forward and negative moves backward. |
+| destroy() | void | Stop timers and animations, remove registered listeners, and restore original host children and saved attributes. |
+
+Example:
+
+~~~~js
+const gallery = Camera('#gallery', { autoAdvance: false });
+gallery.goTo(2);
+gallery.next();
+gallery.prev();
+gallery.setOptions({ fx: 'scrollHorz', thumbnailsPosition: 'right' });
+gallery.play();
+gallery.pause();
+gallery.destroy();
+~~~~
+
+### Named exports and types
+
+The default export is the camera initialization function. Named exports are CameraSlideshow, CAMERA_DEFAULTS, CAMERA_EFFECTS, and CAMERA_EASINGS. The package includes camera.d.ts and exports CameraOptions, CameraResolvedOptions, CameraTarget, CameraSlideshow, and helper union types including CameraEffect, CameraEasing, CameraAlignment, CameraImageMotion, CameraPosition, and CameraCorner.
+
+Camera accepts DOM elements and CSS selectors, not framework-specific component objects. In React, Vue, Angular, or another framework, pass the actual host Element after it is mounted and call destroy during component cleanup.
+
+## Configuration options
+
+Pass options as the second argument to Camera or to setOptions/update. Defaults below are copied from CAMERA_DEFAULTS in the shipped source. Numeric sizes are pixels unless specified. Values noted as clamped are constrained by the implementation.
+
+### Layout and image fit
+
+| Option | Default | Accepted values and purpose |
+|---|---|---|
+| alignment | center | Image focal point: topLeft, topCenter, topRight, centerLeft, center, centerRight, bottomLeft, bottomCenter, bottomRight. |
+| height | 50% | auto, a percentage, CSS length (px, rem, em, vw, vh), or number in pixels. A percentage sets a responsive stage aspect ratio. auto follows the active image's natural dimensions. |
+| minHeight | 200px | CSS length, 0, or auto; minimum stage height. |
+| portrait | false | Boolean. true fits portrait images with contain; otherwise images use cover. Per-slide data-portrait overrides this. |
+| imageBrightness | 100 | Number from 0 to 100, interpreted as a percentage for CSS brightness(). Values are clamped to this range. 100 preserves full original brightness; lower values darken the image. |
+
+There is no width option. The host is width: 100%; constrain its containing block with application CSS.
+
+### Playback and transition
+
+| Option | Default | Accepted values and purpose |
+|---|---|---|
+| autoAdvance | true | Boolean; desktop autoplay. |
+| mobileAutoAdvance | true | Boolean or empty string; mobile autoplay, with empty string inheriting autoAdvance. |
+| time | 7000 | Non-negative milliseconds each slide remains active before advancing. |
+| hover | true | Boolean; pause autoplay while a non-touch pointer is over the slideshow. |
+| pauseOnClick | true | Boolean; pause when clicking the slide content area. |
+| fx | random | One effect name, random, or a comma-separated list of supported effects. Multiple names select randomly from the supplied list. |
+| mobileFx | empty string | Mobile transition override; empty string or default inherits fx. |
+| easing | easeInOutExpo | Built-in easing name or CSS timing function. |
+| mobileEasing | empty string | Mobile easing override; empty string inherits easing. |
+| slideOn | random | next, prev, or random; selects whether the transition reveals the incoming or outgoing slide direction. |
+| transPeriod | 1500 | Non-negative transition duration in milliseconds. |
+| imageMotion | none | none, panLeft, panRight, panUp, or panDown; slow directional image pan and zoom after the slide transition. |
+| gridDifference | 250 | Milliseconds used to stagger the grid effects that use a tile delay. |
+| cols | 6 | Grid transition column count; implementation uses at most 24. |
+| rows | 4 | Grid transition row count; implementation uses at most 16. |
+| slicedCols | 12 | Column count for curtain effects; zero or an invalid numeric value falls back to cols. |
+| slicedRows | 8 | Row count for blind-curtain effects; zero or an invalid numeric value falls back to rows. |
+| opacityOnGrid | false | Boolean; enable the grid-tile opacity treatment. |
+
+Built-in easing names, exported in CAMERA_EASINGS: linear, swing, easeInQuad, easeOutQuad, easeInOutQuad, easeInCubic, easeOutCubic, easeInOutCubic, easeInQuart, easeOutQuart, easeInOutQuart, easeInQuint, easeOutQuint, easeInOutQuint, easeInSine, easeOutSine, easeInOutSine, easeInExpo, easeOutExpo, easeInOutExpo, easeInCirc, easeOutCirc, easeInOutCirc, easeInBack, easeOutBack, easeInOutBack, easeInElastic, easeOutElastic, easeInOutElastic, easeInBounce, easeOutBounce, easeInOutBounce. CSS easing keywords and CSS cubic-bezier(...), steps(...), and linear(...) timing functions are also accepted by the types.
+
+### Supported transition effects
+
+The complete CAMERA_EFFECTS export contains 28 effects:
+
+simpleFade, curtainTopLeft, curtainTopRight, curtainBottomLeft, curtainBottomRight, curtainSliceLeft, curtainSliceRight, blindCurtainTopLeft, blindCurtainTopRight, blindCurtainBottomLeft, blindCurtainBottomRight, blindCurtainSliceBottom, blindCurtainSliceTop, stampede, mosaic, mosaicReverse, mosaicRandom, mosaicSpiral, mosaicSpiralReverse, topLeftBottomRight, bottomRightTopLeft, bottomLeftTopRight, topRightBottomLeft, scrollLeft, scrollRight, scrollTop, scrollBottom, scrollHorz.
+
+random selects from this list. A comma-separated list selects randomly from the listed names. A per-slide data-fx overrides the global fx. On mobile, mobileFx can override both. The transitions use browser animation keyframes; built-in easing curves are sampled to retain the legacy Camera easing shapes.
+
+### Navigation and controls
+
+| Option | Default | Accepted values and purpose |
+|---|---|---|
+| navigation | true | Boolean; show previous and next buttons. |
+| navigationSize | 30 | Pixels; previous/next button size, clamped from 24 to 80. |
+| playPause | true | Boolean; show play/pause button. |
+| playPausePosition | topLeft | topLeft, topRight, bottomLeft, bottomRight. |
+| playPauseSize | 30 | Pixels; play/pause button size, clamped from 30 to 64. |
+| controlIconSize | 18 | Pixels; SVG icon size for navigation, playback, thumbnail scrolling, and video controls, clamped from 8 to 40. |
+| controlBgColor | #000000 | CSS background for previous, next, play/pause, thumbnail-scroll, and video buttons. |
+| controlColor | #ffffff | CSS icon/text color for those buttons. |
+| controlBorderColor | rgba(255, 255, 255, .35) | CSS border color for those buttons. |
+| controlBorderWidth | 1 | Pixel border width for those buttons, clamped from 0 to 4. |
+| controlOpacity | 1 | Resting opacity for previous, next, and play/pause controls, clamped from 0 to 1. When explicitly set below 1, it also sets the navigation hover mode's resting opacity. |
+| controlHoverBgColor | #ffffff | CSS background color while a button is hovered. |
+| controlHoverColor | #000000 | CSS icon/text color while a button is hovered. |
+| controlHoverBorderColor | #000000 | CSS border color while a button is hovered. |
+| controlHoverOpacity | 1 | Hover opacity for previous, next, and play/pause controls, clamped from 0 to 1. |
+| controlRadius | 0px | Non-negative number in pixels or CSS radius length (px, rem, em, %, vw, vh) for previous, next, play/pause, and thumbnail-scroll buttons. |
+| videoButtonRadius | 4px | Same radius formats, applied independently to the caption's Play video button. |
+| navigationHover | true | Boolean; dims previous, next, and play/pause buttons at rest and reveals them on hover, focus, or touch interaction. |
+| mobileNavHover | true | Boolean or empty string; mobile override for navigationHover; empty string inherits it. |
+| controlsOnHover | false | Boolean; fade navigation, play/pause, pagination, and thumbnail controls until pointer hover or keyboard focus. They are shown for touch interaction; on devices without hover they remain visible. |
+
+Control icons are inline SVG. Base and hover colors, border width, and radius also apply to thumbnail-scroll buttons; base colors and border width are shared with the video button, whose radius is separate. Opacity settings affect only previous, next, and play/pause buttons, not thumbnail controls. Keyboard focus adds a visible outline; hover color settings are applied on pointer hover. The demo configuration controls set these values; radius is not configured through a --camera-control-radius CSS variable.
+
+### Pagination and thumbnails
+
+| Option | Default | Accepted values and purpose |
+|---|---|---|
+| pagination | true | Boolean; show or hide pagination buttons. |
+| paginationPosition | bottom | top or bottom; position of the pagination row. |
+| paginationInside | false | Boolean; place pagination over the stage rather than in its own layout row. |
+| paginationSize | 7 | Dot diameter in pixels, clamped from 4 to 14. The current dot is wider than inactive dots. |
+| paginationGap | 4 | Gap in pixels between dots, clamped from 0 to 16. |
+| paginationColor | #566663 | CSS color of inactive dots. |
+| paginationActiveColor | empty string | CSS color for current dot; empty string uses the active accent color. |
+| thumbnails | false | Boolean; show or hide the thumbnail rail. |
+| mobileThumbnails | true | Boolean; mobile/narrow stage override for thumbnail visibility. |
+| thumbnailsPosition | bottom | top, bottom, left, or right. The rail occupies separate layout space, not an overlay. |
+| thumbnailSize | 96 | Thumbnail width in pixels, clamped from 56 to 180. Thumbnail height is calculated at 62.5% of its width. |
+
+Thumbnails have scroll controls when the strip overflows. Selecting a thumbnail or pagination button selects that slide. Thumbnail image elements use lazy loading. Pagination placement is only top or bottom; paginationInside controls whether the row is inside the stage.
+
+### Loading and autoplay indicators
+
+| Option | Default | Accepted values and purpose |
+|---|---|---|
+| loadingSpinner | true | Boolean; show a separate indeterminate spinner centered on the stage while the next image URL is loading, including remote CDN images. |
+| loader | pie | pie, bar, or none; autoplay interval progress indicator. |
+| loaderColor | #eeeeee | CSS color of spinner/progress foreground. |
+| loaderBgColor | transparent | CSS track/background color of the autoplay indicator. |
+| loaderOpacity | 0.8 | Opacity from 0 to 1 for the loading and autoplay indicators. |
+| loaderPadding | 2 | Non-negative pixel inset around the progress indicator. |
+| loaderStroke | 7 | Progress ring/bar thickness in pixels; minimum 1. |
+| barDirection | leftToRight | API fill direction: leftToRight, rightToLeft, topToBottom, or bottomToTop. The demo uses the default fill. |
+| barPosition | bottom | API placement: top, bottom, left, or right. The demo offers top or bottom. |
+| pieDiameter | 38 | Pie progress ring diameter in pixels; minimum 20. Also sizes the image loading spinner. |
+| piePosition | rightTop | rightTop, leftTop, leftBottom, or rightBottom. |
+
+loadingSpinner reports image download/loading state and does not show a numeric download percentage. loader reports time remaining in an autoplay interval. loader=none hides only the autoplay progress indicator, not the per-image loading spinner.
+
+### Caption and stage layering
+
+| Option | Default | Accepted values and purpose |
+|---|---|---|
+| captionBgColor | transparent | Any CSS color. When explicitly supplied, overrides --camera-caption-bg on this slideshow. Omit it to set that CSS custom property from application CSS. |
+| overlayer | true | Boolean; retain the transparent layer above the slide image. The layer prevents native image dragging; when enabled, context-menu events over the stage are prevented. |
+
+Caption text, heading, and paragraph colors are intentionally left to application CSS. Camera does not apply a caption text color theme. The .camera_caption and its child div can be styled by the app. For example:
+
+~~~~css
+.my-gallery {
+  --camera-caption-bg: rgba(10, 24, 28, 0.55);
+}
+
+.my-gallery .camera_caption {
+  color: #fff;
+}
+
+.my-gallery .camera_caption h2 {
+  color: #f4d38a;
+}
+~~~~
+
+If captionBgColor is included in an options object, it takes precedence over a CSS-set --camera-caption-bg. This includes explicitly passing the default transparent value.
+
+Caption content may use the supported entrance classes moveFromLeft, moveFromRight, moveFromTop, moveFromBottom, fadeIn, fadeFromLeft, fadeFromRight, fadeFromTop, and fadeFromBottom. Camera V2 applies the corresponding CSS entrance animation when that caption is active. The global easing/mobileEasing settings affect these animations; an element's data-easing attribute can override its caption animation timing. Captions are hidden during slide transitions and restored after the transition completes.
+
+### Callback options
+
+Callbacks default to no-op functions. Each callback is called with this set to the slideshow host element.
+
+| Option | Arguments | Called when |
+|---|---|---|
+| onStartLoading | index, src | A slide image begins loading. |
+| onLoaded | index, src, success | An image load completes or fails; success is boolean. |
+| onStartTransition | fromIndex, toIndex, effect | A transition begins. The initial transition uses -1, 0, simpleFade. |
+| onEndTransition | fromIndex, toIndex, effect | A transition completes. The initial transition also calls this hook. |
+
+Indexes are zero-based. There is no onInit configuration option; use the optional third Camera argument for the initialization callback. The library does not dispatch named custom DOM events.
+
+## Responsive behavior
+
+Camera fills the available host width. Configure stage height with height and minHeight, and set any width limit on an application wrapper. height may be a percentage, fixed CSS length, numeric pixel value, or auto. auto follows the natural ratio of the current image after it loads.
+
+The source uses a 767px breakpoint for mobile behavior such as mobileFx, mobileEasing, mobileAutoAdvance, mobileThumbnails, and mobileNavHover. The stylesheet uses a 680px container query and 600px and 380px media queries for compact caption, control, stage, and thumbnail styling. Thumbnail rails switch between horizontal top/bottom and vertical left/right layouts according to thumbnailsPosition. ResizeObserver updates sizing when available; window resize is the fallback. Applications can still customize breakpoints and dimensions through their own CSS.
+
+The slideshow width is not an option. Example wrapper sizing:
+
+~~~~css
+.gallery-frame {
+  width: min(100%, 1200px);
+  margin-inline: auto;
+}
+~~~~
+
+~~~~js
+Camera('#gallery', { height: '56%', minHeight: '280px' });
+~~~~
+
+## CSS files and customization
+
+Import camera-js/camera.css or camera-js/camera.min.css. The host must use .camera_wrap; the stylesheet supplies the stage layout, controls, pagination, thumbnails, loaders, video frame, focus styling, and responsive rules.
+
+Use app CSS for the host width and theme, captions, and any custom framing. The library's default host and stage backgrounds are transparent and its corners are square. Control appearance and geometry are intended to be set through JavaScript options listed above. The documented caption custom property is --camera-caption-bg. Other --camera-* properties are implementation details used by the stylesheet and configuration code.
+
+## Interaction and accessibility
+
+- Camera sets the host role to region and aria-roledescription to slideshow. It preserves and restores existing role, label, aria-roledescription, tabindex, class, and style attributes on destroy.
+- A host without an aria-label receives “Camera slideshow”. Supply a descriptive label when more than one slideshow is present.
+- Images receive alt text from data-alt, a descendant img alt, or a generated “Slide N” fallback.
+- Previous, next, play/pause, pagination, thumbnails, and thumbnail-scroll controls are real buttons with accessible labels. The selected pagination/thumbnail control is marked as current.
+- The current slide is reflected in a visually hidden status message. Inactive slide content is marked aria-hidden.
+- Left and right arrow keys navigate; Space toggles play/pause. The slideshow responds to horizontal pointer swipes greater than 50 pixels.
+- Keyboard focus reveals controls in hover-fade mode. Focus indicators are provided by the stylesheet.
+- Autoplay pauses on pointer hover when hover is enabled, on page visibility changes while the page is hidden, and when an iframe video is played.
+- Reduced-motion preference disables the transition animation duration and image-pan animation.
+- A video iframe gets a title and allow attributes. A slide link targeting _blank gets noopener noreferrer.
+
+## Browser compatibility
+
+The source does not publish a browser-version support matrix. Full transition effects rely on native browser ES modules, DOM APIs, Promise, AbortController, Object.hasOwn, and the Web Animations API (Element.animate). If Element.animate is unavailable, the code waits for the transition duration and then switches slides without animating the effect. ResizeObserver is optional and has a window resize fallback. matchMedia and CSS.supports are used with optional access. Validate exact browser versions against the browsers targeted by your application.
+
+## Troubleshooting
+
+| Symptom | Check |
+|---|---|
+| No slideshow appears | Import a Camera stylesheet, make sure the host exists before initialization, and provide at least one direct child div slide. |
+| Slide image is blank | Verify data-src or descendant img src, the URL response, and cross-origin/CDN availability. onStartLoading and onLoaded report each image load attempt. |
+| Thumbnail images are blank | Set data-thumb or data-src. data-thumb falls back to data-src, not to a descendant img src. |
+| Captions do not show | Put .camera_caption inside the slide, and check that application CSS does not hide it. A transition temporarily hides captions and restores them at completion. |
+| Caption CSS background is ignored | Do not explicitly pass captionBgColor if application CSS should provide --camera-caption-bg. An explicit config value takes precedence. |
+| Video does not load on initial slide | data-video=hide requires a click on the caption Play video button. For automatic playback on activation, omit data-video=hide. Confirm the iframe URL is in data-src or src. |
+| Clicking a linked slide stays in the same tab | data-target defaults to _blank only when data-link exists. Check that an explicit data-target has not set _self or another target. |
+| Controls remain dim or hidden | Check navigationHover, mobileNavHover, controlsOnHover, controlOpacity, and keyboard focus. Touch/no-hover devices keep controls available in controlsOnHover mode. |
+| A navigation request is ignored | Calls made while a transition is running are ignored; wait for completion before calling goTo again. |
+| Stage is shorter/taller than expected | Check height and minHeight, and set the host's containing width in application CSS. height: auto follows the active image ratio after loading. |
+| The loader appears to show no image-download progress | loadingSpinner is intentionally indeterminate. loader is a separate autoplay timer indicator and does not measure bytes downloaded. |
+| Transitions change instantly | Confirm the browser supports Element.animate and that prefers-reduced-motion is not requesting reduced motion. |
+
+## Source and package files
+
+The published package files include camera.js and camera.min.js for JavaScript, camera.d.ts for TypeScript declarations, camera.css and camera.min.css for styles, and camera.css.d.ts for CSS import typing. CAMERA_DEFAULTS, CAMERA_EFFECTS, CAMERA_EASINGS, the configuration behavior, and the declarations are defined in the Camera V2 source package.
+

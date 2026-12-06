@@ -1,0 +1,41 @@
+{
+  "name": "camera-js",
+  "version": "2.0.0",
+  "type": "module",
+  "types": "./camera.d.ts",
+  "main": "./camera.min.js",
+  "module": "./camera.min.js",
+  "exports": {
+    ".": {
+      "types": "./camera.d.ts",
+      "import": "./camera.min.js",
+      "default": "./camera.min.js"
+    },
+    "./camera.min.js": {
+      "types": "./camera.d.ts",
+      "import": "./camera.min.js",
+      "default": "./camera.min.js"
+    },
+    "./camera.css": {
+      "types": "./camera.css.d.ts",
+      "default": "./camera.css"
+    },
+    "./camera.min.css": {
+      "types": "./camera.css.d.ts",
+      "default": "./camera.min.css"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "camera.js",
+    "camera.min.js",
+    "camera.d.ts",
+    "camera.css",
+    "camera.min.css",
+    "camera.css.d.ts"
+  ],
+  "sideEffects": [
+    "./camera.css",
+    "./camera.min.css"
+  ]
+}

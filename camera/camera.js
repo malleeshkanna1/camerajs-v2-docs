@@ -1,6 +1,8 @@
 /*!
  * Camera V2 — responsive, dependency-free Vanilla JavaScript slideshow.
  * Modern rework of the original CameraJS by Pixedelic.com.
+ * Reworked and maintained by Malleeshkanna.
+ * LinkedIn: https://www.linkedin.com/in/malleeshkanna/
  * Original copyright (c) 2012 by Manuel Masia - www.pixedelic.com
  * Licensed under the MIT license: http://www.opensource.org/licenses/mit-license.php
  */

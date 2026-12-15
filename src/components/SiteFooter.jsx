@@ -13,7 +13,7 @@ export default function SiteFooter() {
     <Wordmark />
     <div className="origin-credit">
       <span className="origin-credit-note">A MODERN REWORK OF THE ORIGINAL CAMERAJS</span>
-      <a className="origin-credit-link" href="https://www.pixedelic.com/" target="_blank" rel="noreferrer" aria-label="Original CameraJS by Pixedelic.com"><span>by Pixedelic.com</span><ExternalLink aria-hidden="true" /></a>
+      <a className="origin-credit-link" href="https://www.pixedelic.com/plugins/camera/" target="_blank" rel="noreferrer" aria-label="Original CameraJS by Pixedelic.com"><span>by Pixedelic.com</span><ExternalLink aria-hidden="true" /></a>
     </div>
     <a className="linkedin-credit" href="https://www.linkedin.com/in/malleeshkanna/" target="_blank" rel="noopener noreferrer" aria-label="Malleeshkanna on LinkedIn">
       <svg className="linkedin-brand-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false">

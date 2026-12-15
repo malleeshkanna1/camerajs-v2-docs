@@ -22,8 +22,12 @@ export default function SiteHeader() {
 
   return (
     <>
-     
-
+      <div className="new-year-banner" aria-label="New Year greeting">
+        <div className="new-year-marquee">
+          <span className="new-year-message">🎉 Happy New Year 2027! Wishing developers and their families joy, health, and success. May this year bring big changes and bright ideas—keep building! 🚀✨</span>
+          <span className="new-year-message" aria-hidden="true">🎉 Happy New Year 2027! Wishing developers and their families joy, health, and success. May this year bring big changes and bright ideas—keep building! 🚀✨</span>
+        </div>
+      </div>
       <header className="site-header">
         <Wordmark />
 

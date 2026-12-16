@@ -17,6 +17,8 @@ const tabs = [
 ];
 
 const tabSlug = (tab) => tab.toLowerCase().replaceAll('&', 'and').replaceAll(' ', '-');
+const libraryOptionCount = Object.keys(CAMERA_DEFAULTS).length;
+const studioOptionCount = libraryOptionCount;
 
 const featureCards = [
   [Layers3, 'Transitions', 'Choose from 28 named effects or use random to pick a different effect as slides change. Add an optional slow directional image pan after each transition.'],
@@ -49,7 +51,7 @@ const descriptions = {
   autoAdvance: 'Automatically move to the next slide after the interval.',
   mobileAutoAdvance: 'Set autoplay behavior on mobile screens, independently from desktop.',
   mobileThumbnails: 'Show or hide the thumbnail rail on mobile and narrow slideshow layouts, independently from desktop.',
-  barDirection: 'API fill direction for the progress bar. The demo keeps the default left-to-right fill.',
+  barDirection: 'Direction in which the progress fills, independent of whether the bar is placed at the top or bottom.',
   barPosition: 'Progress bar placement. The API accepts top, bottom, left, or right; the demo exposes top or bottom.',
   captionBgColor: 'Optional caption card background override. Caption text colors and the rest of the theme belong in your CSS; the default background is transparent.',
   cols: 'Number of columns used by grid based transitions.',
@@ -381,8 +383,8 @@ function ConfigDocs() {
     && `${setting.name} ${setting.acceptedValues} ${setting.acceptedValueNames} ${setting.description}`.toLowerCase().includes(query.toLowerCase())), [query, group]);
 
   return <div className="docs-content config-docs-content">
-    <div className="docs-intro-row"><div><span className="docs-kicker">SLIDESHOW CONFIGURATION</span><h3>Every option, explained.</h3></div><p>Pass options to <code>Camera(target, options)</code> or change them later with <code>setOptions()</code>. The table lists each default, accepted values, and purpose.</p></div>
-    <div className="config-tools"><label className="config-search"><span className="sr-only">Search settings</span><Search aria-hidden="true" /><input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search settings…" /></label><label className="config-filter"><span className="sr-only">Filter by setting group</span><ListFilter aria-hidden="true" /><select value={group} onChange={(event) => setGroup(event.target.value)}>{['All settings', ...new Set(Object.keys(groups))].map((item) => <option key={item}>{item}</option>)}</select></label><span>{settings.length} options</span></div>
+    <div className="docs-intro-row"><div><span className="docs-kicker">SLIDESHOW CONFIGURATION</span><h3>Every option, explained.</h3></div><p>Pass options to <code>Camera(target, options)</code> or change them later with <code>setOptions()</code>. The table lists all {libraryOptionCount} API options with their defaults, accepted values, and purpose. Quick setup exposes all {studioOptionCount}; bar position sets top or bottom placement, while fill direction sets how progress advances.</p></div>
+    <div className="config-tools"><label className="config-search"><span className="sr-only">Search settings</span><Search aria-hidden="true" /><input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search settings…" /></label><label className="config-filter"><span className="sr-only">Filter by setting group</span><ListFilter aria-hidden="true" /><select value={group} onChange={(event) => setGroup(event.target.value)}>{['All settings', ...new Set(Object.keys(groups))].map((item) => <option key={item}>{item}</option>)}</select></label><span>{settings.length} {query || group !== 'All settings' ? 'matches' : 'API options'}</span></div>
     <div className="config-table-wrap"><table className="config-table"><thead><tr><th>Option</th><th>Default</th><th>Accepted values</th><th>Purpose</th></tr></thead><tbody>{settings.map((setting) => <tr key={setting.name}><td><code>{setting.name}</code><small>{setting.group}</small></td><td><code>{setting.defaultValue}</code></td><td><AcceptedValues name={setting.name} text={setting.acceptedValues} /></td><td>{setting.description || 'Configure the slideshow behavior for this setting.'}</td></tr>)}</tbody></table>{settings.length === 0 && <div className="config-empty">No settings match this search.</div>}</div>
     <p className="config-note">Per-slide values can also be set with supported data attributes. The JavaScript option takes precedence for the full slideshow.</p>
   </div>;

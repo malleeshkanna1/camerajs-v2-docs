@@ -20,7 +20,7 @@ function App() {
   const [events, setEvents] = useState([]);
   const configCode = useMemo(() => {
     const configuredOptions = Object.entries(options)
-      .filter(([key, value]) => key !== 'barDirection' && typeof value !== 'function' && value !== undefined)
+      .filter(([, value]) => typeof value !== 'function' && value !== undefined)
       .map(([key, value]) => `  ${key}: ${JSON.stringify(value)},`);
     const callbacks = [
       '  onStartLoading(index, src) { console.info(`Loading slide ${index + 1}`, src); },',

@@ -1,6 +1,6 @@
 import { CAMERA_DEFAULTS } from 'camera-js';
 
-const demoDefaults = Object.fromEntries(Object.entries(CAMERA_DEFAULTS).filter(([key]) => key !== 'barDirection'));
+const demoDefaults = CAMERA_DEFAULTS;
 
 export const initialOptions = {
   ...demoDefaults,
@@ -50,7 +50,7 @@ export const initialOptions = {
   overlayer: true,
   portrait: false,
   alignment: 'center',
-  slideOn: 'random',
+  slideOn: 'next',
   easing: 'easeInOutExpo',
   mobileEasing: 'easeOutCubic',
   gridDifference: 250,

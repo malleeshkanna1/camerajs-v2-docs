@@ -16,8 +16,8 @@
 }
 
 * { box-sizing: border-box; }
-html { min-width: 320px; scroll-behavior: smooth; }
-body { margin: 0; min-width: 320px; background: #f4f5f0; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: #f4f5f0; }
 button, input, select { font: inherit; }
 button, a { -webkit-tap-highlight-color: transparent; }
 a { color: inherit; text-decoration: none; }
@@ -198,6 +198,9 @@ main { max-width: 1680px; margin: 0 auto; overflow: hidden; background: #f4f5f0;
 .origin-credit-note { font: .55rem 'DM Mono', monospace; letter-spacing: .07em; }
 .origin-credit-link { display: inline-flex; align-items: center; gap: .45rem; color: #52645b; font: 600 .63rem 'DM Sans', sans-serif; white-space: nowrap; }
 .origin-credit-link svg { width: .75rem; height: .75rem; stroke-width: 1.8; }
+.unsplash-credit { display: inline-flex; align-items: center; gap: .3rem; color: #52645b; font: 600 .63rem 'DM Sans', sans-serif; white-space: nowrap; }
+.unsplash-credit:hover { color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
+.unsplash-credit svg { width: .7rem; height: .7rem; stroke-width: 1.8; }
 .linkedin-credit { display: inline-flex; align-items: center; gap: .42rem; color: #315e4b; font: 600 .63rem 'DM Sans', sans-serif; text-decoration: none; white-space: nowrap; }
 .linkedin-credit:hover { color: #1d493a; text-decoration: underline; text-underline-offset: 3px; }
 .linkedin-credit svg { width: .85rem; height: .85rem; flex: 0 0 auto; stroke-width: 1.9; }
@@ -205,6 +208,14 @@ main { max-width: 1680px; margin: 0 auto; overflow: hidden; background: #f4f5f0;
 .linkedin-credit svg:last-child { width: .68rem; height: .68rem; }
 .site-footer > a:last-child { display: inline-flex; align-items: center; gap: .28rem; color: #698078; font-size: .55rem; }
 .site-footer > a:last-child svg { width: .8rem; height: .8rem; stroke-width: 1.8; }
+
+@media (max-width: 860px) {
+  .site-footer { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "brand spacer top" "credits credits linkedin"; min-height: auto; row-gap: .65rem; padding: .8rem clamp(1.2rem, 5.5vw, 6rem); }
+  .site-footer > .wordmark { grid-area: brand; }
+  .site-footer .origin-credit { grid-area: credits; min-width: 0; justify-content: flex-start; flex-wrap: wrap; }
+  .site-footer .linkedin-credit { grid-area: linkedin; justify-self: end; }
+  .site-footer > a:last-child { grid-area: top; justify-self: end; white-space: nowrap; }
+}
 
 @media (max-width: 1020px) {
   .studio-layout { grid-template-columns: minmax(0, 1fr) 280px; gap: 1rem; }
@@ -238,6 +249,29 @@ main { max-width: 1680px; margin: 0 auto; overflow: hidden; background: #f4f5f0;
   .advanced-settings { grid-column: 1 / -1; }
   .advanced-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1rem; }
   .event-log { gap: 2rem; padding-top: 4.5rem; padding-bottom: 4.5rem; }
+}
+
+@media (min-width: 561px) and (max-width: 720px) {
+  .hero { display: flex; flex-direction: column; align-items: stretch; gap: 1.2rem; min-height: auto; padding: 3.1rem 1.2rem 4.8rem; }
+  .hero-copy { padding: 0; }
+  .hero-intro { max-width: 520px; }
+  .hero-visual { width: min(100%, 560px); height: min(62vw, 350px); margin: .35rem auto 0; }
+  .hero-visual > img { left: 11%; width: 78%; height: 90%; }
+  .hero-stamp { top: 46%; left: 0; width: 110px; height: 110px; padding-left: .8rem; }
+  .hero-image-index { right: 8%; bottom: -1%; font-size: .55rem; }
+  .hero-foot { left: 1.2rem; }
+}
+
+@media (min-width: 781px) and (max-width: 900px) {
+  .studio-layout { grid-template-columns: 1fr; gap: 2rem; }
+  .options-panel { position: static; max-height: min(72vh, calc(100dvh - 1.5rem)); }
+}
+
+@media (min-width: 901px) and (max-width: 1020px) {
+  .panel-top { flex-wrap: wrap; gap: .55rem; }
+  .panel-top > div:first-child { flex: 1 1 100%; }
+  .panel-top .eyebrow, .panel-top h3 { white-space: nowrap; }
+  .panel-actions { width: 100%; justify-content: flex-end; }
 }
 
 @media (max-width: 560px) {
@@ -291,9 +325,9 @@ main { max-width: 1680px; margin: 0 auto; overflow: hidden; background: #f4f5f0;
   .advanced-grid { grid-template-columns: 1fr; }
   .event-log { grid-template-columns: 1fr; gap: 1.2rem; padding: 3.8rem 1.2rem; }
   .event-log h2 { font-size: 2.8rem; }
-  .site-footer { flex-wrap: wrap; gap: .8rem; padding: 1rem 1.2rem; }
-  .origin-credit { order: 3; width: 100%; justify-content: center; flex-wrap: wrap; text-align: center; }
-  .linkedin-credit { order: 4; width: 100%; justify-content: center; }
+  .site-footer { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "brand top" "credits credits" "linkedin linkedin"; gap: .8rem; padding: 1rem 1.2rem; }
+  .site-footer .origin-credit { order: 3; width: 100%; justify-content: center; flex-wrap: wrap; text-align: center; }
+  .linkedin-credit { order: 4; width: 100%; justify-content: center; justify-self: center; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -29,7 +29,7 @@ function SettingGroup({ number, title, className = '', children }) {
 }
 
 export default function SlideshowStudio({ options, change, reset, copyConfiguration, copyState, configCode, sizeMode, setSizeMode, activeEffect, selectEffect, sliderRef }) {
-  const optionKeys = Object.keys(CAMERA_DEFAULTS).filter((key) => key !== 'barDirection');
+  const optionKeys = Object.keys(CAMERA_DEFAULTS);
   const customEffect = options.fx !== 'random' && !CAMERA_EFFECTS.includes(options.fx);
   const controlVisibility = options.controlsOnHover ? 'hidden' : options.navigationHover ? 'dim' : 'always';
 
@@ -145,6 +145,11 @@ export default function SlideshowStudio({ options, change, reset, copyConfigurat
               {options.loader !== 'none' && <Field label={options.loader === 'bar' ? 'Bar position' : 'Ring position'}>
                 <select value={options.loader === 'bar' ? options.barPosition : options.piePosition} onChange={(event) => change(options.loader === 'bar' ? 'barPosition' : 'piePosition', event.target.value)}>
                   {(options.loader === 'bar' ? ['bottom', 'top'] : ['rightTop', 'leftTop', 'leftBottom', 'rightBottom']).map((position) => <option key={position} value={position}>{position}</option>)}
+                </select>
+              </Field>}
+              {options.loader === 'bar' && <Field label="Bar fill direction">
+                <select value={options.barDirection} onChange={(event) => change('barDirection', event.target.value)}>
+                  {['leftToRight', 'rightToLeft', 'topToBottom', 'bottomToTop'].map((direction) => <option key={direction} value={direction}>{direction}</option>)}
                 </select>
               </Field>}
               <Toggle label="CDN image loading spinner" hint="Show while the next slide image downloads" checked={options.loadingSpinner} onChange={(value) => change('loadingSpinner', value)} />
@@ -263,7 +268,7 @@ export default function SlideshowStudio({ options, change, reset, copyConfigurat
               </div>
             </section>
           </div>
-          <div className="option-count"><span>{optionKeys.length} options</span><span>{CAMERA_EFFECTS.length} effects</span><span>4 callbacks</span></div>
+          <div className="option-count"><span>{optionKeys.length} studio options</span><span>{CAMERA_EFFECTS.length} effects</span><span>4 callbacks</span></div>
         </aside>
       </div>
     </section>

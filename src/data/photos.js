@@ -1,7 +1,7 @@
 export const photos = [
   {
-    src: 'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=2000&q=88',
-    thumb: 'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=400&q=75',
+    src: '/images/gallery/field-note-01-dolomites.jpg',
+    thumb: '/images/gallery/field-note-01-dolomites-thumb.jpg',
     alt: 'Golden evening light over a mountain valley',
     link: 'https://malleeshkanna.in/',
     eyebrow: 'FIELD NOTE 01 · DOLOMITES',
@@ -9,40 +9,40 @@ export const photos = [
     copy: 'A little room to breathe, a long road ahead, and the light changing by the minute.'
   },
   {
-    src: 'https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=2000&q=88',
-    thumb: 'https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=400&q=75',
+    src: '/images/gallery/field-note-02-alpine-lake.jpg',
+    thumb: '/images/gallery/field-note-02-alpine-lake-thumb.jpg',
     alt: 'Alpine lake and forest reflected in still water',
     eyebrow: 'FIELD NOTE 02 · ALPINE LAKE',
     title: 'Take the slower way.',
     copy: 'Quiet water, a still morning, and a path that rewards the extra few steps.'
   },
   {
-    src: 'https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=2000&q=88',
-    thumb: 'https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=400&q=75',
+    src: '/images/gallery/field-note-03-pacific-coast.jpg',
+    thumb: '/images/gallery/field-note-03-pacific-coast-thumb.jpg',
     alt: 'Blue ocean waves rolling toward a sandy shoreline',
     eyebrow: 'FIELD NOTE 03 · PACIFIC COAST',
     title: 'Follow the open water.',
     copy: 'Let the horizon set the pace. The tide has nowhere else it needs to be.'
   },
   {
-    src: 'https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=2000&q=88',
-    thumb: 'https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=400&q=75',
+    src: '/images/gallery/field-note-04-high-country.jpg',
+    thumb: '/images/gallery/field-note-04-high-country-thumb.jpg',
     alt: 'Snow covered mountain under a starry night sky',
     eyebrow: 'FIELD NOTE 04 · HIGH COUNTRY',
     title: 'Stay for the blue hour.',
     copy: 'The last light slips away, the stars arrive, and the mountain keeps its shape.'
   },
   {
-    src: 'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=2000&q=88',
-    thumb: 'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=400&q=75',
+    src: '/images/gallery/field-note-05-long-weekend.jpg',
+    thumb: '/images/gallery/field-note-05-long-weekend-thumb.jpg',
     alt: 'Mountain lake surrounded by green peaks',
     eyebrow: 'FIELD NOTE 05 · THE LONG WEEKEND',
     title: 'Make a day of it.',
     copy: 'Bring a map, leave a little margin, and see where the trail takes you.'
   },
   {
-    src: 'https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=2000&q=88',
-    thumb: 'https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=400&q=75',
+    src: '/images/gallery/field-note-06-first-light.jpg',
+    thumb: '/images/gallery/field-note-06-first-light-thumb.jpg',
     alt: 'Sunrise over a misty green field',
     eyebrow: 'FIELD NOTE 06 · FIRST LIGHT',
     title: 'Begin before the noise.',

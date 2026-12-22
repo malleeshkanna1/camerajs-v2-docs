@@ -18,7 +18,8 @@ const tabs = [
 
 const tabSlug = (tab) => tab.toLowerCase().replaceAll('&', 'and').replaceAll(' ', '-');
 const libraryOptionCount = Object.keys(CAMERA_DEFAULTS).length;
-const studioOptionCount = libraryOptionCount;
+const studioSettingCount = Object.values(CAMERA_DEFAULTS).filter((value) => typeof value !== 'function').length;
+const callbackOptionCount = libraryOptionCount - studioSettingCount;
 
 const featureCards = [
   [Layers3, 'Transitions', 'Choose from 28 named effects or use random to pick a different effect as slides change. Add an optional slow directional image pan after each transition.'],
@@ -32,7 +33,7 @@ const featureCards = [
 const methods = [
   ['Camera(target, options?, callback?)', 'Create a slideshow on a selector, one element, or an iterable of elements. One element returns an instance; multiple elements return an array. The optional callback receives the instance after initialization.'],
   ['next() / prev()', 'Move forward or backward by one slide.'],
-  ['goTo(index)', 'Show a slide by its zero-based index.'],
+  ['goTo(index)', 'Show a slide at a valid zero-based integer index. next() and prev() wrap at either end.'],
   ['play() / pause()', 'Start or stop automatic playback.'],
   ['setOptions(options)', 'Apply configuration changes to the existing instance. `update(options)` is an alias.'],
   ['scrollThumbs(direction)', 'Scroll the thumbnail strip forward or backward.'],
@@ -265,7 +266,7 @@ function QuickStart() {
   return <div className="docs-content quick-start-content">
     <div className="docs-intro-row">
       <div><span className="docs-kicker">GET STARTED</span><h3>Two ways to add Camera.</h3></div>
-      <p>Use the npm package with any bundler, or load the published files from a CDN in a plain HTML page.</p>
+      <p>These examples use <code>camera-js@2.0.0</code> and will work after that version is published to npm and becomes available through jsDelivr.</p>
     </div>
     <div className="docs-subtabs" role="tablist" aria-label="Installation method">
       {['npm', 'CDN'].map((item) => {
@@ -363,6 +364,7 @@ if (host) {
       <div className="api-method-list"><h4>Instance methods</h4>{methods.map(([name, detail]) => <article key={name}><code>{name}</code><p>{detail}</p></article>)}</div>
       <div className="api-callback-list"><h4>Callbacks</h4>{callbacks.map(([name, detail]) => <article key={name}><code>{name}</code><p>{detail}</p></article>)}</div>
     </div>
+    <div className="docs-callout"><Info aria-hidden="true" /><strong>Named exports</strong><span>Construct <code>CameraSlideshow</code> with <code>new CameraSlideshow(element, options, callback)</code>; the class accepts a DOM element, with options and callback optional. You can also use the <code>Camera(...)</code> factory. <code>CAMERA_DEFAULTS</code> contains the default options; <code>CAMERA_EFFECTS</code> and <code>CAMERA_EASINGS</code> list the built-in transition and easing names. In a browser, the module also registers <code>window.Camera</code> with <code>init</code>, <code>Slideshow</code>, <code>effects</code>, and <code>defaults</code>. Use ESM imports in TypeScript; the global namespace is not declared in the package types.</span></div>
     <CodeBlock label="LIFECYCLE EXAMPLE" code={apiExample} />
     <div className="docs-callout"><Info aria-hidden="true" /><strong>TypeScript support</strong><span>Declarations ship with the npm package, so editors suggest options and TypeScript checks their value types. Pass a React ref element or Angular <code>ElementRef.nativeElement</code> to the same API; no framework-specific wrapper is required.</span></div>
     <CodeBlock label="TYPESCRIPT OPTIONS" language="typescript" code={typescriptExample} />
@@ -383,7 +385,7 @@ function ConfigDocs() {
     && `${setting.name} ${setting.acceptedValues} ${setting.acceptedValueNames} ${setting.description}`.toLowerCase().includes(query.toLowerCase())), [query, group]);
 
   return <div className="docs-content config-docs-content">
-    <div className="docs-intro-row"><div><span className="docs-kicker">SLIDESHOW CONFIGURATION</span><h3>Every option, explained.</h3></div><p>Pass options to <code>Camera(target, options)</code> or change them later with <code>setOptions()</code>. The table lists all {libraryOptionCount} API options with their defaults, accepted values, and purpose. Quick setup exposes all {studioOptionCount}; bar position sets top or bottom placement, while fill direction sets how progress advances.</p></div>
+    <div className="docs-intro-row"><div><span className="docs-kicker">SLIDESHOW CONFIGURATION</span><h3>Every option, explained.</h3></div><p>Pass options to <code>Camera(target, options)</code> or change them later with <code>setOptions()</code>. The table lists all {libraryOptionCount} API options with their defaults, accepted values, and purpose. Quick setup includes {studioSettingCount} editable settings and generates {callbackOptionCount} example callbacks. Bar position sets top or bottom placement, while fill direction sets how progress advances.</p></div>
     <div className="config-tools"><label className="config-search"><span className="sr-only">Search settings</span><Search aria-hidden="true" /><input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search settings…" /></label><label className="config-filter"><span className="sr-only">Filter by setting group</span><ListFilter aria-hidden="true" /><select value={group} onChange={(event) => setGroup(event.target.value)}>{['All settings', ...new Set(Object.keys(groups))].map((item) => <option key={item}>{item}</option>)}</select></label><span>{settings.length} {query || group !== 'All settings' ? 'matches' : 'API options'}</span></div>
     <div className="config-table-wrap"><table className="config-table"><thead><tr><th>Option</th><th>Default</th><th>Accepted values</th><th>Purpose</th></tr></thead><tbody>{settings.map((setting) => <tr key={setting.name}><td><code>{setting.name}</code><small>{setting.group}</small></td><td><code>{setting.defaultValue}</code></td><td><AcceptedValues name={setting.name} text={setting.acceptedValues} /></td><td>{setting.description || 'Configure the slideshow behavior for this setting.'}</td></tr>)}</tbody></table>{settings.length === 0 && <div className="config-empty">No settings match this search.</div>}</div>
     <p className="config-note">Per-slide values can also be set with supported data attributes. The JavaScript option takes precedence for the full slideshow.</p>

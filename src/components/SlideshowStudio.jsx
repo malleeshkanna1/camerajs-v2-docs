@@ -30,6 +30,8 @@ function SettingGroup({ number, title, className = '', children }) {
 
 export default function SlideshowStudio({ options, change, reset, copyConfiguration, copyState, configCode, sizeMode, setSizeMode, activeEffect, selectEffect, sliderRef }) {
   const optionKeys = Object.keys(CAMERA_DEFAULTS);
+  const editableSettingCount = Object.values(CAMERA_DEFAULTS).filter((value) => typeof value !== 'function').length;
+  const callbackOptionCount = optionKeys.length - editableSettingCount;
   const customEffect = options.fx !== 'random' && !CAMERA_EFFECTS.includes(options.fx);
   const controlVisibility = options.controlsOnHover ? 'hidden' : options.navigationHover ? 'dim' : 'always';
 
@@ -268,7 +270,7 @@ export default function SlideshowStudio({ options, change, reset, copyConfigurat
               </div>
             </section>
           </div>
-          <div className="option-count"><span>{optionKeys.length} studio options</span><span>{CAMERA_EFFECTS.length} effects</span><span>4 callbacks</span></div>
+          <div className="option-count"><span>{editableSettingCount} editable settings</span><span>{CAMERA_EFFECTS.length} effects</span><span>{callbackOptionCount} callback examples</span></div>
         </aside>
       </div>
     </section>

@@ -21,6 +21,8 @@ Install from npm:
 npm install camera-js
 ~~~~
 
+The npm and jsDelivr examples in this guide assume camera-js version 2.0.0 has been published. They will not resolve until that release is available from npm and the CDN.
+
 ES module usage:
 
 ~~~~js
@@ -33,7 +35,7 @@ const slideshow = Camera('#gallery', {
 });
 ~~~~
 
-The package also exports camera-js/camera.min.css. The default JavaScript package entry is minified. The published files include camera.js, camera.min.js, camera.css, and camera.min.css. In the project repository, npm run build:library regenerates the minified JavaScript and CSS from their readable source files.
+The package also exports camera-js/camera.min.css. The default JavaScript package entry is minified. The package is configured to include camera.js, camera.min.js, camera.css, and camera.min.css. In the project repository, npm run build:library regenerates the minified JavaScript and CSS from their readable source files.
 
 Use from a CDN with a native browser module:
 
@@ -127,7 +129,7 @@ The instance stores element, options, currentIndex, and isPlaying. Initializatio
 | Camera(target, options?, callback?) | CameraSlideshow or CameraSlideshow[] | Create or retrieve slideshow instance(s). |
 | next() | Promise<void> | Go to the next slide, wrapping at the end. |
 | prev() | Promise<void> | Go to the previous slide, wrapping at the beginning. |
-| goTo(index) | Promise<void> | Go to a zero-based slide index; values wrap modulo slide count. |
+| goTo(index) | Promise<void> | Go to a valid zero-based integer slide index from 0 through the last slide. next() and prev() wrap at either end. |
 | play() | void | Start autoplay and mark playback as user-controlled until responsive auto-play settings are reset. |
 | pause() | void | Stop autoplay and mark playback as user-controlled until responsive auto-play settings are reset. |
 | setOptions(options) | this | Merge and apply runtime options. |
@@ -150,7 +152,7 @@ gallery.destroy();
 
 ### Named exports and types
 
-The default export is the camera initialization function. Named exports are CameraSlideshow, CAMERA_DEFAULTS, CAMERA_EFFECTS, and CAMERA_EASINGS. The package includes camera.d.ts and exports CameraOptions, CameraResolvedOptions, CameraTarget, CameraSlideshow, and helper union types including CameraEffect, CameraEasing, CameraAlignment, CameraImageMotion, CameraPosition, and CameraCorner.
+The default export is the camera initialization function. Named exports are CameraSlideshow, CAMERA_DEFAULTS, CAMERA_EFFECTS, and CAMERA_EASINGS. Construct the class with new CameraSlideshow(element, options, callback); it requires a DOM Element, and options and callback are optional. The Camera factory is also available. The package includes camera.d.ts and exports CameraOptions, CameraResolvedOptions, CameraTarget, CameraSlideshow, and helper union types including CameraEffect, CameraEasing, CameraAlignment, CameraImageMotion, CameraPosition, and CameraCorner. In a browser, evaluating the module also registers window.Camera with init, Slideshow, effects, and defaults properties. The global namespace is not declared in camera.d.ts; use ESM imports in TypeScript.
 
 Camera accepts DOM elements and CSS selectors, not framework-specific component objects. In React, Vue, Angular, or another framework, pass the actual host Element after it is mounted and call destroy during component cleanup.
 
@@ -189,8 +191,8 @@ There is no width option. The host is width: 100%; constrain its containing bloc
 | gridDifference | 250 | Milliseconds used to stagger the grid effects that use a tile delay. |
 | cols | 6 | Grid transition column count; implementation uses at most 24. |
 | rows | 4 | Grid transition row count; implementation uses at most 16. |
-| slicedCols | 12 | Column count for curtain effects; zero or an invalid numeric value falls back to cols. |
-| slicedRows | 8 | Row count for blind-curtain effects; zero or an invalid numeric value falls back to rows. |
+| slicedCols | 12 | Column count for curtain effects; zero or a value that converts to NaN falls back to cols. Negative values clamp to 1. |
+| slicedRows | 8 | Row count for blind-curtain effects; zero or a value that converts to NaN falls back to rows. Negative values clamp to 1. |
 | opacityOnGrid | false | Boolean; enable the grid-tile opacity treatment. |
 
 Built-in easing names, exported in CAMERA_EASINGS: linear, swing, easeInQuad, easeOutQuad, easeInOutQuad, easeInCubic, easeOutCubic, easeInOutCubic, easeInQuart, easeOutQuart, easeInOutQuart, easeInQuint, easeOutQuint, easeInOutQuint, easeInSine, easeOutSine, easeInOutSine, easeInExpo, easeOutExpo, easeInOutExpo, easeInCirc, easeOutCirc, easeInOutCirc, easeInBack, easeOutBack, easeInOutBack, easeInElastic, easeOutElastic, easeInOutElastic, easeInBounce, easeOutBounce, easeInOutBounce. CSS easing keywords and CSS cubic-bezier(...), steps(...), and linear(...) timing functions are also accepted by the types.
@@ -367,5 +369,5 @@ The source does not publish a browser-version support matrix. Full transition ef
 
 ## Source and package files
 
-The published package files include camera.js and camera.min.js for JavaScript, camera.d.ts for TypeScript declarations, camera.css and camera.min.css for styles, and camera.css.d.ts for CSS import typing. CAMERA_DEFAULTS, CAMERA_EFFECTS, CAMERA_EASINGS, the configuration behavior, and the declarations are defined in the Camera V2 source package.
+The package is configured to include camera.js and camera.min.js for JavaScript, camera.d.ts for TypeScript declarations, camera.css and camera.min.css for styles, and camera.css.d.ts for CSS import typing. CAMERA_DEFAULTS, CAMERA_EFFECTS, CAMERA_EASINGS, the configuration behavior, and the declarations are defined in the Camera V2 source package.
 

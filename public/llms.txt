@@ -369,5 +369,5 @@ The source does not publish a browser-version support matrix. Full transition ef
 
 ## Source and package files
 
-The package is configured to include camera.js and camera.min.js for JavaScript, camera.d.ts for TypeScript declarations, camera.css and camera.min.css for styles, and camera.css.d.ts for CSS import typing. CAMERA_DEFAULTS, CAMERA_EFFECTS, CAMERA_EASINGS, the configuration behavior, and the declarations are defined in the Camera V2 source package.
+The package is configured to include LICENSE, camera.js and camera.min.js for JavaScript, camera.d.ts for TypeScript declarations, camera.css and camera.min.css for styles, and camera.css.d.ts for CSS import typing. It declares the MIT license. The LICENSE file retains the original 2012 Manuel Masia notice and the 2026 Malleeshkanna Camera V2 notice. CAMERA_DEFAULTS, CAMERA_EFFECTS, CAMERA_EASINGS, the configuration behavior, and the declarations are defined in the Camera V2 source package.
 

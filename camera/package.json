@@ -1,6 +1,7 @@
 {
   "name": "camera-js",
   "version": "2.0.0",
+  "license": "MIT",
   "type": "module",
   "types": "./camera.d.ts",
   "main": "./camera.min.js",
@@ -27,6 +28,7 @@
     "./package.json": "./package.json"
   },
   "files": [
+    "LICENSE",
     "camera.js",
     "camera.min.js",
     "camera.d.ts",

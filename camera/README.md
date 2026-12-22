@@ -84,3 +84,7 @@ Load the stylesheet and JavaScript module from jsDelivr. The versioned URLs belo
   });
 </script>
 ```
+
+## License
+
+CameraJS V2 is distributed under the MIT License. Copyright © 2026 Malleeshkanna. The original CameraJS copyright © 2012 Manuel Masia is retained. See [LICENSE](./LICENSE) for the full terms.

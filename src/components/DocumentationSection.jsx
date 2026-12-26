@@ -68,19 +68,19 @@ const descriptions = {
   barPosition: 'Progress bar placement. The API accepts top, bottom, left, or right; the demo exposes top or bottom.',
   captionBgColor: 'Optional caption card background override. Caption text colors and the rest of the theme belong in your CSS; the default background is transparent.',
   cols: 'Number of columns used by grid based transitions.',
-  controlBgColor: 'Background color for previous, next, and play/pause controls.',
-  controlBorderColor: 'Border color for previous, next, and play/pause controls.',
-  controlBorderWidth: 'Border width in pixels for those controls.',
-  controlColor: 'Icon color for previous, next, and play/pause controls.',
+  controlBgColor: 'Background color for previous/next, play/pause, thumbnail-scroll, and video controls.',
+  controlBorderColor: 'Border color for previous/next, play/pause, thumbnail-scroll, and video controls.',
+  controlBorderWidth: 'Border width in pixels for previous/next, play/pause, thumbnail-scroll, and video controls.',
+  controlColor: 'Icon color for previous/next, play/pause, thumbnail-scroll, and video controls.',
   controlIconSize: 'Width and height in pixels for navigation, play/pause, thumbnail, and video control icons.',
   controlOpacity: 'Resting opacity for previous, next, and play/pause controls.',
-  controlHoverBgColor: 'Control background color while hovered or focused.',
-  controlHoverBorderColor: 'Control border color while hovered or focused.',
-  controlHoverOpacity: 'Opacity for previous, next, and play/pause controls while hovered or focused.',
-  controlHoverColor: 'Control icon color while hovered or focused.',
-  controlRadius: 'Corner radius for the previous, next, and play/pause buttons.',
+  controlHoverBgColor: 'Background color for control buttons on pointer hover.',
+  controlHoverBorderColor: 'Border color for control buttons on pointer hover.',
+  controlHoverOpacity: 'Hover opacity for previous, next, and play/pause controls; also used to reveal navigation controls on focus or touch.',
+  controlHoverColor: 'Icon and text color for control buttons on pointer hover.',
+  controlRadius: 'Corner radius for previous/next, play/pause, thumbnail-scroll, and video Close buttons. The caption Play button uses videoButtonRadius.',
   videoButtonRadius: 'Corner radius for the embedded video Play button, independent of the slideshow controls.',
-  controlsOnHover: 'Fade controls out until the slideshow is hovered or focused.',
+  controlsOnHover: 'Fade navigation, play/pause, pagination, and thumbnails until hover or focus. Touch interaction reveals them; devices without hover keep them visible.',
   easing: 'Timing curve used by desktop transition animations.',
   mobileEasing: 'Timing curve used on mobile; an empty value reuses desktop easing.',
   fx: 'Transition name or list of names. Use random to choose from the supported effects.',
@@ -103,7 +103,7 @@ const descriptions = {
   navigationHover: 'Fade navigation and play controls until hover or keyboard focus on desktop.',
   mobileNavHover: 'Mobile override for navigationHover; set true to keep controls dimmed until interaction.',
   opacityOnGrid: 'Apply the grid fade treatment to tiles during grid transitions.',
-  overlayer: 'Place a transparent layer above the image to prevent native image dragging.',
+  overlayer: 'Keep the transparent layer above the image to prevent native image dragging and prevent the stage context menu.',
   pagination: 'Show or hide the pagination dots.',
   paginationInside: 'Place pagination dots inside the slide stage instead of in a separate row.',
   paginationColor: 'Color for inactive pagination dots.',
@@ -171,7 +171,7 @@ const valueGuides = {
   loaderOpacity: 'Number from 0 to 1',
   loaderPadding: 'Non-negative number (px)',
   loaderStroke: 'Number of pixels; minimum 1',
-  minHeight: 'CSS length such as "200px", "40vh", or "12rem"',
+  minHeight: 'CSS length, 0, "0", or "auto"',
   navigation: 'true | false',
   navigationSize: 'Number from 24 to 80 (px)',
   navigationHover: 'true | false',
@@ -273,25 +273,17 @@ const cdnJs = `<script type="module">
   });
 </script>`;
 
-const captionAnimationMarkup = `<div class="camera_wrap" id="travel-gallery">
-  <div data-easing="easeOutExpo">
-    <img src="/images/mountains.jpg" alt="Mountain lake beneath a clear sky">
-    <div class="camera_caption">
-      <div class="fadeFromBottom">
-        <h2>Mountain escape</h2>
-        <p>Give each caption its own entrance.</p>
-      </div>
-    </div>
-  </div>
-  <div>
-    <img src="/images/forest.jpg" alt="Sunlight filtering through a forest">
-    <div class="camera_caption">
-      <div class="moveFromLeft"><h2>Into the wild</h2></div>
+const captionAnimationMarkup = `<div data-easing="easeOutExpo">
+  <img src="/images/mountains.jpg" alt="Mountain lake beneath a clear sky">
+  <div class="camera_caption">
+    <div class="fadeFromBottom">
+      <h2>Mountain escape</h2>
+      <p>Give each caption its own entrance.</p>
     </div>
   </div>
 </div>`;
 
-const captionAnimationOptions = `const gallery = Camera('#travel-gallery', {
+const captionAnimationOptions = `gallery.setOptions({
   easing: 'easeOutExpo',
   mobileEasing: 'easeInOutQuad'
 });`;
@@ -317,7 +309,7 @@ function QuickStart() {
       <article className="quick-step"><span className="step-number">01</span><div><h4>Add CDN CSS and semantic slide markup</h4><p>Link the stylesheet and put real <code>&lt;img src&gt;</code> elements with descriptive <code>alt</code> text in the page HTML. Camera reads them directly; <code>data-src</code> is optional. This gives crawlers and visitors without JavaScript useful image markup to start from.</p><CodeBlock label="HTML · HEAD + SEARCH-FRIENDLY BODY" language="xml" code={cdnHtml} /></div></article>
       <article className="quick-step"><span className="step-number">02</span><div><h4>Import and initialize Camera</h4><p>This uses a browser native JavaScript module from jsDelivr. Replace the version after publishing a new release.</p><CodeBlock label="HTML MODULE" language="xml" code={cdnJs} /></div></article>
     </div>}
-    <article className="quick-step caption-quick-step"><span className="step-number">✦</span><div><h4>Add a caption entrance</h4><p>Put one supported animation class on the caption’s inner element. The animation runs when that slide becomes active. Use <code>easing</code> and <code>mobileEasing</code> globally, or set <code>data-easing</code> on a slide.</p><CodeBlock label="HTML · CAPTION CLASSES" language="xml" code={captionAnimationMarkup} /><CodeBlock label="OPTIONAL · GLOBAL TIMING" code={captionAnimationOptions} /></div></article>
+    <article className="quick-step caption-quick-step"><span className="step-number">✦</span><div><h4>Add a caption entrance</h4><p>Add one slide child like this to the gallery markup above, and put one supported animation class on the caption’s inner element. The animation runs when that slide becomes active. Use <code>data-easing</code> per slide, or update the initialized gallery’s global timing with <code>setOptions()</code>.</p><CodeBlock label="HTML · SLIDE MARKUP" language="xml" code={captionAnimationMarkup} /><CodeBlock label="OPTIONAL · UPDATE EXISTING INSTANCE" code={captionAnimationOptions} /></div></article>
     <div className="docs-callout"><Info aria-hidden="true" /><strong>Search-friendly markup</strong><span>Keep image URLs in HTML <code>src</code> attributes and give each image meaningful <code>alt</code> text. Camera reads both automatically. Use <code>data-thumb</code> for a separate thumbnail, <code>data-link</code> for a slide destination, and <code>.camera_caption</code> for caption content.</span></div>
   </div>;
 }

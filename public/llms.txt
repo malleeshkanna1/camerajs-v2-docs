@@ -224,13 +224,13 @@ random selects from this list. A comma-separated list selects randomly from the 
 | controlHoverColor | #000000 | CSS icon/text color while a button is hovered. |
 | controlHoverBorderColor | #000000 | CSS border color while a button is hovered. |
 | controlHoverOpacity | 1 | Hover opacity for previous, next, and play/pause controls, clamped from 0 to 1. |
-| controlRadius | 0px | Non-negative number in pixels or CSS radius length (px, rem, em, %, vw, vh) for previous, next, play/pause, and thumbnail-scroll buttons. |
+| controlRadius | 0px | Non-negative number in pixels or CSS radius length (px, rem, em, %, vw, vh) for previous, next, play/pause, thumbnail-scroll, and video Close buttons. |
 | videoButtonRadius | 4px | Same radius formats, applied independently to the caption's Play video button. |
 | navigationHover | true | Boolean; dims previous, next, and play/pause buttons at rest and reveals them on hover, focus, or touch interaction. |
 | mobileNavHover | true | Boolean or empty string; mobile override for navigationHover; empty string inherits it. |
 | controlsOnHover | false | Boolean; fade navigation, play/pause, pagination, and thumbnail controls until pointer hover or keyboard focus. They are shown for touch interaction; on devices without hover they remain visible. |
 
-Control icons are inline SVG. Base and hover colors, border width, and radius also apply to thumbnail-scroll buttons; base colors and border width are shared with the video button, whose radius is separate. Opacity settings affect only previous, next, and play/pause buttons, not thumbnail controls. Keyboard focus adds a visible outline; hover color settings are applied on pointer hover. The demo configuration controls set these values; radius is not configured through a --camera-control-radius CSS variable.
+Control icons are inline SVG. Base and hover colors and border width also style thumbnail-scroll and video buttons. `controlRadius` applies to thumbnail-scroll and video Close buttons; `videoButtonRadius` controls the caption Play button. Opacity settings affect previous, next, and play/pause buttons, not thumbnail or video controls. Keyboard focus adds a visible outline; hover color settings are applied on pointer hover. The demo configuration controls set these values; radius is not configured through a --camera-control-radius CSS variable.
 
 ### Pagination and thumbnails
 

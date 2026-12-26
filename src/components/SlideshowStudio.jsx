@@ -1,4 +1,4 @@
-import { CAMERA_DEFAULTS, CAMERA_EFFECTS } from "camera-js";
+import { CAMERA_DEFAULTS, CAMERA_EFFECTS } from "@malleeshkanna1/camera-js";
 import { Code2, Copy, Monitor, RotateCcw, Smartphone, Sparkles, Tablet } from 'lucide-react';
 import { Toggle, Field, ColorField } from "./FieldControls.jsx";
 import React from "react";

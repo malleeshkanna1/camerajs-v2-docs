@@ -14,8 +14,8 @@ The documentation website has Quick Start instructions for npm and CDN, Features
 ## Vanilla JavaScript API
 
 ```js
-import Camera from 'camera-js';
-import 'camera-js/camera.min.css';
+import Camera from '@malleeshkanna1/camera-js';
+import '@malleeshkanna1/camera-js/camera.min.css';
 
 const slideshow = Camera('.camera_wrap', {
   fx: 'mosaic',
@@ -42,9 +42,9 @@ slideshow.destroy();
 
 With only `fx` configured, previous/next and play/pause controls use the built-in black background with white icons, then invert to white with black icons on hover. Override `controlBgColor`, `controlColor`, `controlHoverBgColor`, and `controlHoverColor` in the config to change that palette.
 
-The library is a local npm package in `camera/`, named `camera-js`. The demo installs it with `"camera-js": "file:./camera"` and imports its minified entry points. In another project, run `npm install camera-js`, then import `Camera` from `camera-js` and the stylesheet from `camera-js/camera.min.css`. Readable source imports remain available as `camera-js/camera.js` and `camera-js/camera.css`. `Camera()` accepts a selector, an element, or an iterable of elements. One target returns one `CameraSlideshow` instance; multiple targets return an array. For script-tag use, load `camera.js` as a module and call `window.Camera.init(element, options)`.
+The library is a local npm package in `camera/`, named `@malleeshkanna1/camera-js`. The demo installs it with `"@malleeshkanna1/camera-js": "file:./camera"` and imports its minified entry points. In another project, run `npm i @malleeshkanna1/camera-js`, then import `Camera` from `@malleeshkanna1/camera-js` and the stylesheet from `@malleeshkanna1/camera-js/camera.min.css`. Readable source imports remain available as `@malleeshkanna1/camera-js/camera.js` and `@malleeshkanna1/camera-js/camera.css`. `Camera()` accepts a selector, an element, or an iterable of elements. One target returns one `CameraSlideshow` instance; multiple targets return an array. For script-tag use, load `camera.js` as a module and call `window.Camera.init(element, options)`.
 
-The package default import `camera-js` resolves to `camera.min.js`; `camera-js/camera.min.css` provides its minified stylesheet. `npm run build:library` regenerates both files from the readable sources; `npm run build` does this before building the demo.
+The package default import `@malleeshkanna1/camera-js` resolves to `camera.min.js`; `@malleeshkanna1/camera-js/camera.min.css` provides its minified stylesheet. `npm run build:library` regenerates both files from the readable sources; `npm run build` does this before building the demo.
 
 ## Static SEO build
 

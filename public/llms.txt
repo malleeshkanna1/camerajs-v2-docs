@@ -18,16 +18,16 @@
 Install from npm:
 
 ~~~~sh
-npm install camera-js
+npm i @malleeshkanna1/camera-js
 ~~~~
 
-The npm and jsDelivr examples in this guide use the published camera-js version 2.0.0 package.
+The npm and jsDelivr examples in this guide use the published @malleeshkanna1/camera-js version 2.0.0 package.
 
 ES module usage:
 
 ~~~~js
-import Camera from 'camera-js';
-import 'camera-js/camera.css';
+import Camera from '@malleeshkanna1/camera-js';
+import '@malleeshkanna1/camera-js/camera.css';
 
 const slideshow = Camera('#gallery', {
   fx: 'mosaic',
@@ -35,12 +35,12 @@ const slideshow = Camera('#gallery', {
 });
 ~~~~
 
-The package also exports camera-js/camera.min.css. The default JavaScript package entry is minified. The package is configured to include camera.js, camera.min.js, camera.css, and camera.min.css. In the project repository, npm run build:library regenerates the minified JavaScript and CSS from their readable source files.
+The package also exports @malleeshkanna1/camera-js/camera.min.css. The default JavaScript package entry is minified. The package is configured to include camera.js, camera.min.js, camera.css, and camera.min.css. In the project repository, npm run build:library regenerates the minified JavaScript and CSS from their readable source files.
 
 Use from a CDN with a native browser module:
 
 ~~~~html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/camera-js@2.0.0/camera.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@malleeshkanna1/camera-js@2.0.0/camera.min.css">
 
 <div class="camera_wrap" id="gallery" aria-label="Coastal and mountain landscapes">
   <div data-thumb="/images/coast-thumb.jpg">
@@ -52,12 +52,12 @@ Use from a CDN with a native browser module:
 </div>
 
 <script type="module">
-  import Camera from 'https://cdn.jsdelivr.net/npm/camera-js@2.0.0/camera.min.js';
+  import Camera from 'https://cdn.jsdelivr.net/npm/@malleeshkanna1/camera-js@2.0.0/camera.min.js';
   const slideshow = Camera('#gallery', { fx: 'random' });
 </script>
 ~~~~
 
-The CDN example uses the camera-js package's version 2.0.0 URL. Pin the version used by an application rather than relying on an unversioned URL.
+The CDN example uses the @malleeshkanna1/camera-js package's version 2.0.0 URL. Pin the version used by an application rather than relying on an unversioned URL.
 
 ## Markup and slide data
 
@@ -329,7 +329,7 @@ Camera('#gallery', { height: '56%', minHeight: '280px' });
 
 ## CSS files and customization
 
-Import camera-js/camera.css or camera-js/camera.min.css. The host must use .camera_wrap; the stylesheet supplies the stage layout, controls, pagination, thumbnails, loaders, video frame, focus styling, and responsive rules.
+Import @malleeshkanna1/camera-js/camera.css or @malleeshkanna1/camera-js/camera.min.css. The host must use .camera_wrap; the stylesheet supplies the stage layout, controls, pagination, thumbnails, loaders, video frame, focus styling, and responsive rules.
 
 Use app CSS for the host width and theme, captions, and any custom framing. The library's default host and stage backgrounds are transparent and its corners are square. Control appearance and geometry are intended to be set through JavaScript options listed above. The documented caption custom property is --camera-caption-bg. Other --camera-* properties are implementation details used by the stylesheet and configuration code.
 

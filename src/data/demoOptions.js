@@ -1,4 +1,4 @@
-import { CAMERA_DEFAULTS } from 'camera-js';
+import { CAMERA_DEFAULTS } from '@malleeshkanna1/camera-js';
 
 const demoDefaults = CAMERA_DEFAULTS;
 

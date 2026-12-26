@@ -13,7 +13,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "camera-js": "file:./camera",
+    "@malleeshkanna1/camera-js": "file:./camera",
     "highlight.js": "^11.12.0",
     "lucide-react": "^1.86.0",
     "react": "^19.0.0",

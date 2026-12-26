@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import camera, { CAMERA_EFFECTS } from "camera-js";
+import camera, { CAMERA_EFFECTS } from "@malleeshkanna1/camera-js";
 import { initialOptions } from "./data/demoOptions.js";
 import { photos, prepareSlides } from "./data/photos.js";
 import SiteHeader from "./components/SiteHeader.jsx";
@@ -29,8 +29,8 @@ function App() {
       '  onEndTransition(from, to, effect) { console.info(`Slide ${to + 1} shown:`, effect); }'
     ];
     return [
-      "import Camera from 'camera-js';",
-      "import 'camera-js/camera.min.css';",
+      "import Camera from '@malleeshkanna1/camera-js';",
+      "import '@malleeshkanna1/camera-js/camera.min.css';",
       '',
       "const slideshow = Camera('.camera_wrap', {",
       ...configuredOptions,

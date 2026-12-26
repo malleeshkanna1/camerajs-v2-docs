@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { CAMERA_DEFAULTS, CAMERA_EFFECTS, CAMERA_EASINGS } from 'camera-js';
+import { CAMERA_DEFAULTS, CAMERA_EFFECTS, CAMERA_EASINGS } from '@malleeshkanna1/camera-js';
 import CodeBlock from './CodeBlock.jsx';
 import { Code2, Globe, History, Image, Info, Layers3, ListFilter, LoaderCircle, Package, Play, Rocket, Search, SlidersHorizontal, Sparkles, Monitor } from 'lucide-react';
 import React from "react";
@@ -227,8 +227,8 @@ const npmHtml = `<div class="camera_wrap" id="travel-gallery" aria-label="Coasta
   </div>
 </div>`;
 
-const npmJs = `import Camera from 'camera-js';
-import 'camera-js/camera.min.css';
+const npmJs = `import Camera from '@malleeshkanna1/camera-js';
+import '@malleeshkanna1/camera-js/camera.min.css';
 
 const gallery = Camera('#travel-gallery', {
   fx: 'random',
@@ -240,7 +240,7 @@ const gallery = Camera('#travel-gallery', {
 gallery.next();
 gallery.pause();`;
 
-const cdnHtml = `<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/camera-js@2.0.0/camera.min.css">
+const cdnHtml = `<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@malleeshkanna1/camera-js@2.0.0/camera.min.css">
 
 <div class="camera_wrap" id="travel-gallery" aria-label="Coastal and mountain landscapes">
   <div data-thumb="/images/coast-thumb.jpg">
@@ -253,7 +253,7 @@ const cdnHtml = `<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/camer
 </div>`;
 
 const cdnJs = `<script type="module">
-  import Camera from 'https://cdn.jsdelivr.net/npm/camera-js@2.0.0/camera.min.js';
+  import Camera from 'https://cdn.jsdelivr.net/npm/@malleeshkanna1/camera-js@2.0.0/camera.min.js';
 
   const gallery = Camera('#travel-gallery', {
     fx: 'random',
@@ -266,7 +266,7 @@ function QuickStart() {
   return <div className="docs-content quick-start-content">
     <div className="docs-intro-row">
       <div><span className="docs-kicker">GET STARTED</span><h3>Two ways to add Camera.</h3></div>
-      <p>Install CameraJS V2 from npm or load the published <code>camera-js@2.0.0</code> files from jsDelivr. Both examples below use this release.</p>
+      <p>Install CameraJS V2 from npm or load the published <code>@malleeshkanna1/camera-js@2.0.0</code> files from jsDelivr. Both examples below use this release.</p>
     </div>
     <div className="docs-subtabs" role="tablist" aria-label="Installation method">
       {['npm', 'CDN'].map((item) => {
@@ -275,7 +275,7 @@ function QuickStart() {
       })}
     </div>
     {method === 'npm' ? <div className="quick-steps">
-      <article className="quick-step"><span className="step-number">01</span><div><h4>Install the package</h4><p>Install Camera V2 in your project, then import its default JavaScript entry and stylesheet.</p><CodeBlock label="TERMINAL" language="bash" code="npm install camera-js" /></div></article>
+      <article className="quick-step"><span className="step-number">01</span><div><h4>Install the package</h4><p>Install Camera V2 in your project, then import its default JavaScript entry and stylesheet.</p><CodeBlock label="TERMINAL" language="bash" code="npm i @malleeshkanna1/camera-js" /></div></article>
       <article className="quick-step"><span className="step-number">02</span><div><h4>Add semantic slide markup</h4><p>Start with real <code>&lt;img src&gt;</code> elements and descriptive <code>alt</code> text. Camera reads these directly, so <code>data-src</code> is optional. The image URLs are present in the delivered HTML for crawlers and remain visible if JavaScript does not run. Add <code>data-thumb</code> when you want separate, smaller thumbnail images.</p><CodeBlock label="HTML · SEARCH-FRIENDLY MARKUP" language="xml" code={npmHtml} /></div></article>
       <article className="quick-step"><span className="step-number">03</span><div><h4>Initialize from JavaScript</h4><p>Run after the markup exists in the document. Camera is framework neutral and returns a controller instance.</p><CodeBlock label="JAVASCRIPT MODULE" code={npmJs} /></div></article>
     </div> : <div className="quick-steps">
@@ -333,8 +333,8 @@ function Features() {
 }
 
 function ApiDocs() {
-  const apiExample = `import Camera from 'camera-js';
-import 'camera-js/camera.min.css';
+  const apiExample = `import Camera from '@malleeshkanna1/camera-js';
+import '@malleeshkanna1/camera-js/camera.min.css';
 
 const gallery = Camera('#gallery', { fx: 'random' });
 
@@ -343,8 +343,8 @@ gallery.setOptions({ autoAdvance: false });
 gallery.play();
 gallery.pause();
 gallery.destroy();`;
-  const typescriptExample = `import Camera, { type CameraOptions } from 'camera-js';
-import 'camera-js/camera.css';
+  const typescriptExample = `import Camera, { type CameraOptions } from '@malleeshkanna1/camera-js';
+import '@malleeshkanna1/camera-js/camera.css';
 
 const options: CameraOptions = {
   fx: 'mosaic',

@@ -21,7 +21,7 @@ Thank you to Manuel Masia for creating and sharing the original CameraJS. Please
 Install CameraJS V2 and its stylesheet with npm:
 
 ```sh
-npm install camera-js
+npm i @malleeshkanna1/camera-js
 ```
 
 Add slide markup to your page. Use regular image `src` and descriptive `alt` text; `data-src` is also supported. Add `data-thumb` when you want a separate thumbnail image.
@@ -44,8 +44,8 @@ Add slide markup to your page. Use regular image `src` and descriptive `alt` tex
 Initialize it from a Vanilla JavaScript ES module after the markup:
 
 ```js
-import Camera from 'camera-js';
-import 'camera-js/camera.css';
+import Camera from '@malleeshkanna1/camera-js';
+import '@malleeshkanna1/camera-js/camera.css';
 
 const gallery = Camera('#travel-gallery', {
   fx: 'random',
@@ -61,7 +61,7 @@ gallery.next();
 Load the stylesheet and JavaScript module from jsDelivr. The versioned URLs below are for **2.0.0**; change the version when using another release.
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/camera-js@2.0.0/camera.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@malleeshkanna1/camera-js@2.0.0/camera.min.css">
 
 <div class="camera_wrap" id="travel-gallery" aria-label="Travel photographs">
   <div>
@@ -76,7 +76,7 @@ Load the stylesheet and JavaScript module from jsDelivr. The versioned URLs belo
 </div>
 
 <script type="module">
-  import Camera from 'https://cdn.jsdelivr.net/npm/camera-js@2.0.0/camera.min.js';
+  import Camera from 'https://cdn.jsdelivr.net/npm/@malleeshkanna1/camera-js@2.0.0/camera.min.js';
 
   const gallery = Camera('#travel-gallery', {
     fx: 'random',

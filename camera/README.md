@@ -18,7 +18,7 @@ Thank you to Manuel Masia for creating and sharing the original CameraJS. Please
 
 ## Install with npm
 
-After CameraJS V2 is published to npm, install the package and its stylesheet:
+Install CameraJS V2 and its stylesheet with npm:
 
 ```sh
 npm install camera-js

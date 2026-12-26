@@ -266,7 +266,7 @@ function QuickStart() {
   return <div className="docs-content quick-start-content">
     <div className="docs-intro-row">
       <div><span className="docs-kicker">GET STARTED</span><h3>Two ways to add Camera.</h3></div>
-      <p>These examples use <code>camera-js@2.0.0</code> and will work after that version is published to npm and becomes available through jsDelivr.</p>
+      <p>Install CameraJS V2 from npm or load the published <code>camera-js@2.0.0</code> files from jsDelivr. Both examples below use this release.</p>
     </div>
     <div className="docs-subtabs" role="tablist" aria-label="Installation method">
       {['npm', 'CDN'].map((item) => {
@@ -388,7 +388,7 @@ function ConfigDocs() {
     <div className="docs-intro-row"><div><span className="docs-kicker">SLIDESHOW CONFIGURATION</span><h3>Every option, explained.</h3></div><p>Pass options to <code>Camera(target, options)</code> or change them later with <code>setOptions()</code>. The table lists all {libraryOptionCount} API options with their defaults, accepted values, and purpose. Quick setup includes {studioSettingCount} editable settings and generates {callbackOptionCount} example callbacks. Bar position sets top or bottom placement, while fill direction sets how progress advances.</p></div>
     <div className="config-tools"><label className="config-search"><span className="sr-only">Search settings</span><Search aria-hidden="true" /><input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search settings…" /></label><label className="config-filter"><span className="sr-only">Filter by setting group</span><ListFilter aria-hidden="true" /><select value={group} onChange={(event) => setGroup(event.target.value)}>{['All settings', ...new Set(Object.keys(groups))].map((item) => <option key={item}>{item}</option>)}</select></label><span>{settings.length} {query || group !== 'All settings' ? 'matches' : 'API options'}</span></div>
     <div className="config-table-wrap"><table className="config-table"><thead><tr><th>Option</th><th>Default</th><th>Accepted values</th><th>Purpose</th></tr></thead><tbody>{settings.map((setting) => <tr key={setting.name}><td><code>{setting.name}</code><small>{setting.group}</small></td><td><code>{setting.defaultValue}</code></td><td><AcceptedValues name={setting.name} text={setting.acceptedValues} /></td><td>{setting.description || 'Configure the slideshow behavior for this setting.'}</td></tr>)}</tbody></table>{settings.length === 0 && <div className="config-empty">No settings match this search.</div>}</div>
-    <p className="config-note">Per-slide values can also be set with supported data attributes. The JavaScript option takes precedence for the full slideshow.</p>
+    <p className="config-note">Per-slide data attributes override the matching global option for that slide. The global option applies when the slide attribute is not set.</p>
   </div>;
 }
 

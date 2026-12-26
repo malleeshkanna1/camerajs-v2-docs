@@ -21,7 +21,7 @@ Install from npm:
 npm install camera-js
 ~~~~
 
-The npm and jsDelivr examples in this guide assume camera-js version 2.0.0 has been published. They will not resolve until that release is available from npm and the CDN.
+The npm and jsDelivr examples in this guide use the published camera-js version 2.0.0 package.
 
 ES module usage:
 

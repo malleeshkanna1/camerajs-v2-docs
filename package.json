@@ -5,6 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 0.0.0.0",
+    "start": "npm run build:static && node dist/server.js",
+    "serve": "node dist/server.js",
     "build": "npm run build:library && vite build",
     "build:static": "npm run build && node scripts/prerender.mjs",
     "build:library": "esbuild camera/camera.js --minify --format=esm --legal-comments=inline --outfile=camera/camera.min.js && esbuild camera/camera.css --minify --legal-comments=inline --outfile=camera/camera.min.css",

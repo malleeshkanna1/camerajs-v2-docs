@@ -392,6 +392,7 @@ main { max-width: 1680px; margin: 0 auto; overflow: hidden; background: #f4f5f0;
 .quick-step h4, .docs-feature-card h4 { margin: 0; color: #263e34; font-size: .84rem; }
 .quick-step > div > p { margin: .4rem 0 .75rem; color: #77837c; font-size: .7rem; line-height: 1.65; }
 .quick-step code:not(.hljs), .docs-callout code, .config-note code { padding: .12rem .26rem; color: #325e4d; background: #edf3ed; border-radius: 2px; font: .9em 'DM Mono', monospace; }
+.caption-quick-step .docs-code-block + .docs-code-block { margin-top: .55rem; }
 .docs-code-block { min-width: 0; overflow: hidden; background: #0d241f; border: 1px solid #193a31; border-radius: .35rem; }
 .docs-code-header { display: flex; min-height: 2.15rem; align-items: center; justify-content: space-between; gap: .6rem; padding: .35rem .45rem .35rem .7rem; border-bottom: 1px solid rgba(223,241,230,.1); }
 .docs-code-label { min-width: 0; color: #90b6a3; font: 600 .5rem 'DM Mono', monospace; letter-spacing: .1em; }
@@ -447,6 +448,15 @@ main { max-width: 1680px; margin: 0 auto; overflow: hidden; background: #f4f5f0;
 .config-values-list code { padding: .12rem .24rem; color: #536f60; background: #eef3ed; border-radius: 2px; font: .48rem 'DM Mono', monospace; }
 .config-empty { padding: 1.4rem; color: #809087; font-size: .7rem; text-align: center; }
 .config-note { margin: .75rem 0 0; color: #7d8981; font-size: .65rem; line-height: 1.6; }
+.caption-animation-reference { display: grid; gap: .65rem; margin-top: 1.25rem; padding-top: 1.05rem; border-top: 1px solid #e6ece5; }
+.caption-animation-reference h4 { margin: .2rem 0 .35rem; color: #263e34; font-size: .86rem; }
+.caption-animation-reference > div:first-child > p { max-width: 70rem; margin: 0; color: #77837c; font-size: .68rem; line-height: 1.65; }
+.caption-animation-reference p code { padding: .12rem .26rem; color: #325e4d; background: #edf3ed; border-radius: 2px; font: .9em 'DM Mono', monospace; }
+.caption-animation-table-wrap { max-height: min(45vh, 420px); }
+.caption-animation-table { min-width: 640px; }
+.caption-animation-table td:first-child { min-width: 13rem; }
+.caption-animation-table td:first-child code { display: inline-block; }
+.caption-animation-table td:nth-child(2) { min-width: 25rem; max-width: none; color: #6b7971; }
 .behavior-topic-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
 .behavior-topic { min-width: 0; padding: 1.15rem; background: #fbfcf9; border: 1px solid #e5ebe4; border-radius: .45rem; }
 .behavior-topic-label { color: #63907c; font: 600 .54rem 'DM Mono', monospace; letter-spacing: .1em; }

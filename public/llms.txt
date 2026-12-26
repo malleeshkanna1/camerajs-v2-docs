@@ -293,7 +293,34 @@ Caption text, heading, and paragraph colors are intentionally left to applicatio
 
 If captionBgColor is included in an options object, it takes precedence over a CSS-set --camera-caption-bg. This includes explicitly passing the default transparent value.
 
-Caption content may use the supported entrance classes moveFromLeft, moveFromRight, moveFromTop, moveFromBottom, fadeIn, fadeFromLeft, fadeFromRight, fadeFromTop, and fadeFromBottom. Camera V2 applies the corresponding CSS entrance animation when that caption is active. The global easing/mobileEasing settings affect these animations; an element's data-easing attribute can override its caption animation timing. Captions are hidden during slide transitions and restored after the transition completes.
+Caption entrance classes are applied to an element inside `.camera_caption`. The animation runs when the slide becomes active. Directional move/fade pairs share the same built-in animation and all directional entrances fade as they move. `fadeIn` changes opacity without moving.
+
+| CSS class | Entrance behavior |
+|---|---|
+| `fadeIn` | Fades in without moving. |
+| `moveFromLeft` | Fades and moves in from the left. |
+| `fadeFromLeft` | Same built-in animation as `moveFromLeft`. |
+| `moveFromRight` | Fades and moves in from the right. |
+| `fadeFromRight` | Same built-in animation as `moveFromRight`. |
+| `moveFromTop` | Fades and moves in from above. |
+| `fadeFromTop` | Same built-in animation as `moveFromTop`. |
+| `moveFromBottom` | Fades and moves in from below. |
+| `fadeFromBottom` | Same built-in animation as `moveFromBottom`. |
+
+Example markup:
+
+```html
+<div data-easing="easeOutExpo">
+  <img src="/images/mountains.jpg" alt="Mountain lake beneath a clear sky">
+  <div class="camera_caption">
+    <div class="fadeFromBottom">
+      <h2>Mountain escape</h2>
+    </div>
+  </div>
+</div>
+```
+
+The global `easing` and `mobileEasing` options set caption timing; a slide's `data-easing` attribute overrides the global `easing` for that slide. Captions are hidden during slide transitions and restored after the transition completes.
 
 ### Callback options
 

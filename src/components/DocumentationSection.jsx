@@ -47,6 +47,18 @@ const callbacks = [
   ['onEndTransition(from, to, effect)', 'Called when the new slide is shown.']
 ];
 
+const captionAnimations = [
+  ['fadeIn', 'Fades from transparent to visible without moving.'],
+  ['moveFromLeft', 'Fades and moves in from the left.'],
+  ['fadeFromLeft', 'Fades and moves in from the left; same built-in motion as moveFromLeft.'],
+  ['moveFromRight', 'Fades and moves in from the right.'],
+  ['fadeFromRight', 'Fades and moves in from the right; same built-in motion as moveFromRight.'],
+  ['moveFromTop', 'Fades and moves in from above.'],
+  ['fadeFromTop', 'Fades and moves in from above; same built-in motion as moveFromTop.'],
+  ['moveFromBottom', 'Fades and moves in from below.'],
+  ['fadeFromBottom', 'Fades and moves in from below; same built-in motion as moveFromBottom.']
+];
+
 const descriptions = {
   alignment: 'Choose the focal point used to fit the image inside the slide.',
   autoAdvance: 'Automatically move to the next slide after the interval.',
@@ -261,6 +273,29 @@ const cdnJs = `<script type="module">
   });
 </script>`;
 
+const captionAnimationMarkup = `<div class="camera_wrap" id="travel-gallery">
+  <div data-easing="easeOutExpo">
+    <img src="/images/mountains.jpg" alt="Mountain lake beneath a clear sky">
+    <div class="camera_caption">
+      <div class="fadeFromBottom">
+        <h2>Mountain escape</h2>
+        <p>Give each caption its own entrance.</p>
+      </div>
+    </div>
+  </div>
+  <div>
+    <img src="/images/forest.jpg" alt="Sunlight filtering through a forest">
+    <div class="camera_caption">
+      <div class="moveFromLeft"><h2>Into the wild</h2></div>
+    </div>
+  </div>
+</div>`;
+
+const captionAnimationOptions = `const gallery = Camera('#travel-gallery', {
+  easing: 'easeOutExpo',
+  mobileEasing: 'easeInOutQuad'
+});`;
+
 function QuickStart() {
   const [method, setMethod] = useState('npm');
   return <div className="docs-content quick-start-content">
@@ -282,6 +317,7 @@ function QuickStart() {
       <article className="quick-step"><span className="step-number">01</span><div><h4>Add CDN CSS and semantic slide markup</h4><p>Link the stylesheet and put real <code>&lt;img src&gt;</code> elements with descriptive <code>alt</code> text in the page HTML. Camera reads them directly; <code>data-src</code> is optional. This gives crawlers and visitors without JavaScript useful image markup to start from.</p><CodeBlock label="HTML · HEAD + SEARCH-FRIENDLY BODY" language="xml" code={cdnHtml} /></div></article>
       <article className="quick-step"><span className="step-number">02</span><div><h4>Import and initialize Camera</h4><p>This uses a browser native JavaScript module from jsDelivr. Replace the version after publishing a new release.</p><CodeBlock label="HTML MODULE" language="xml" code={cdnJs} /></div></article>
     </div>}
+    <article className="quick-step caption-quick-step"><span className="step-number">✦</span><div><h4>Add a caption entrance</h4><p>Put one supported animation class on the caption’s inner element. The animation runs when that slide becomes active. Use <code>easing</code> and <code>mobileEasing</code> globally, or set <code>data-easing</code> on a slide.</p><CodeBlock label="HTML · CAPTION CLASSES" language="xml" code={captionAnimationMarkup} /><CodeBlock label="OPTIONAL · GLOBAL TIMING" code={captionAnimationOptions} /></div></article>
     <div className="docs-callout"><Info aria-hidden="true" /><strong>Search-friendly markup</strong><span>Keep image URLs in HTML <code>src</code> attributes and give each image meaningful <code>alt</code> text. Camera reads both automatically. Use <code>data-thumb</code> for a separate thumbnail, <code>data-link</code> for a slide destination, and <code>.camera_caption</code> for caption content.</span></div>
   </div>;
 }
@@ -389,6 +425,10 @@ function ConfigDocs() {
     <div className="config-tools"><label className="config-search"><span className="sr-only">Search settings</span><Search aria-hidden="true" /><input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search settings…" /></label><label className="config-filter"><span className="sr-only">Filter by setting group</span><ListFilter aria-hidden="true" /><select value={group} onChange={(event) => setGroup(event.target.value)}>{['All settings', ...new Set(Object.keys(groups))].map((item) => <option key={item}>{item}</option>)}</select></label><span>{settings.length} {query || group !== 'All settings' ? 'matches' : 'API options'}</span></div>
     <div className="config-table-wrap"><table className="config-table"><thead><tr><th>Option</th><th>Default</th><th>Accepted values</th><th>Purpose</th></tr></thead><tbody>{settings.map((setting) => <tr key={setting.name}><td><code>{setting.name}</code><small>{setting.group}</small></td><td><code>{setting.defaultValue}</code></td><td><AcceptedValues name={setting.name} text={setting.acceptedValues} /></td><td>{setting.description || 'Configure the slideshow behavior for this setting.'}</td></tr>)}</tbody></table>{settings.length === 0 && <div className="config-empty">No settings match this search.</div>}</div>
     <p className="config-note">Per-slide data attributes override the matching global option for that slide. The global option applies when the slide attribute is not set.</p>
+    <section className="caption-animation-reference" aria-labelledby="caption-animation-heading">
+      <div><span className="docs-kicker">CAPTION MOTION</span><h4 id="caption-animation-heading">Caption animation classes</h4><p>Add one class to an element inside <code>.camera_caption</code>. Directional move and fade class pairs use the same built-in animation; all directional entrances include a fade. Set timing with <code>easing</code>, <code>mobileEasing</code>, or a slide’s <code>data-easing</code>.</p></div>
+      <div className="config-table-wrap caption-animation-table-wrap"><table className="config-table caption-animation-table"><thead><tr><th scope="col">CSS class</th><th scope="col">Entrance behavior</th></tr></thead><tbody>{captionAnimations.map(([name, behavior]) => <tr key={name}><td><code>{name}</code></td><td>{behavior}</td></tr>)}</tbody></table></div>
+    </section>
   </div>;
 }
 

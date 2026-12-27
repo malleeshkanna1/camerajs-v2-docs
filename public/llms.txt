@@ -43,11 +43,11 @@ Use from a CDN with a native browser module:
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@malleeshkanna1/camera-js@2.0.0/camera.min.css">
 
 <div class="camera_wrap" id="gallery" aria-label="Coastal and mountain landscapes">
-  <div data-thumb="/images/coast-thumb.jpg">
-    <img src="/images/coast.jpg" alt="Rocky coastline in warm evening light" fetchpriority="high">
+  <div data-thumb="/images/gallery/field-note-03-pacific-coast-thumb.webp">
+    <img src="/images/gallery/field-note-03-pacific-coast.webp" alt="Blue ocean waves rolling toward a sandy shoreline" fetchpriority="high">
   </div>
-  <div data-thumb="/images/mountain-thumb.jpg">
-    <img src="/images/mountain.jpg" alt="Mountain lake beneath a clear morning sky" loading="lazy">
+  <div data-thumb="/images/gallery/field-note-02-alpine-lake-thumb.webp">
+    <img src="/images/gallery/field-note-02-alpine-lake.webp" alt="Alpine lake and forest reflected in still water" loading="lazy">
   </div>
 </div>
 
@@ -66,17 +66,17 @@ The host can be any element. Camera adds the camera_wrap class and builds its st
 ~~~~html
 <div class="camera_wrap" id="gallery" aria-label="Travel photographs">
   <div
-    data-thumb="/images/coast-thumb.jpg"
+    data-thumb="/images/gallery/field-note-03-pacific-coast-thumb.webp"
     data-link="https://example.com/coast"
     data-target="_blank"
   >
-    <img src="/images/coast.jpg" alt="Evening light over the coast" fetchpriority="high">
+    <img src="/images/gallery/field-note-03-pacific-coast.webp" alt="Blue ocean waves rolling toward a sandy shoreline" fetchpriority="high">
     <div class="camera_caption">
       <div><h2>Open water</h2><p>A caption styled by the application.</p></div>
     </div>
   </div>
-  <div data-thumb="/images/mountains-thumb.jpg">
-    <img src="/images/mountains.jpg" alt="Mountain lake" loading="lazy">
+  <div data-thumb="/images/gallery/field-note-02-alpine-lake-thumb.webp">
+    <img src="/images/gallery/field-note-02-alpine-lake.webp" alt="Alpine lake and forest reflected in still water" loading="lazy">
   </div>
 </div>
 ~~~~
@@ -155,6 +155,36 @@ gallery.destroy();
 The default export is the camera initialization function. Named exports are CameraSlideshow, CAMERA_DEFAULTS, CAMERA_EFFECTS, and CAMERA_EASINGS. Construct the class with new CameraSlideshow(element, options, callback); it requires a DOM Element, and options and callback are optional. The Camera factory is also available. The package includes camera.d.ts and exports CameraOptions, CameraResolvedOptions, CameraTarget, CameraSlideshow, and helper union types including CameraEffect, CameraEasing, CameraAlignment, CameraImageMotion, CameraPosition, and CameraCorner. In a browser, evaluating the module also registers window.Camera with init, Slideshow, effects, and defaults properties. The global namespace is not declared in camera.d.ts; use ESM imports in TypeScript.
 
 Camera accepts DOM elements and CSS selectors, not framework-specific component objects. In React, Vue, Angular, or another framework, pass the actual host Element after it is mounted and call destroy during component cleanup.
+
+## TypeScript definitions
+
+The npm package includes `camera.d.ts` and `camera.css.d.ts`; no separate `@types` package is needed. Use ESM imports. The declarations validate option property names and typed values such as effects, easings, positions, dimensions, and callback arguments. `CameraColor` is a string, so TypeScript does not validate whether a CSS color string is valid.
+
+The declaration exports these types: `CameraOptions`, `CameraResolvedOptions`, `CameraTarget`, `CameraEffect`, `CameraFx`, `CameraEasing`, `CameraEasingValue`, `CameraAlignment`, `CameraCssLength`, `CameraDimension`, `CameraImageMotion`, `CameraPosition`, `CameraCorner`, `CameraColor`, `CameraInitCallback`, `CameraStartLoadingCallback`, `CameraLoadedCallback`, and `CameraTransitionCallback`. `CameraSlideshow` is also a runtime class and instance type. `CameraOptions` lists every configurable option; the Config section documents each option's default and accepted values.
+
+Example:
+
+~~~~ts
+import Camera, {
+  type CameraEffect,
+  type CameraEasing,
+  type CameraOptions
+} from '@malleeshkanna1/camera-js';
+import '@malleeshkanna1/camera-js/camera.css';
+
+const effect: CameraEffect = 'mosaic';
+const easing: CameraEasing = 'easeOutExpo';
+const options: CameraOptions = { fx: effect, easing, thumbnails: true };
+const host = document.querySelector<HTMLDivElement>('#gallery');
+
+if (host) {
+  const gallery = Camera(host, options);
+  gallery.next();
+  gallery.destroy();
+}
+~~~~
+
+Passing an `Element` selects the single-instance return type. Calls using a selector or iterable are typed as `CameraSlideshow | CameraSlideshow[]`. Framework integrations follow the same rule: pass the mounted DOM element (for example, `ref.current` in React or `ElementRef.nativeElement` in Angular), then call `destroy()` during cleanup.
 
 ## Configuration options
 
@@ -311,7 +341,7 @@ Example markup:
 
 ```html
 <div data-easing="easeOutExpo">
-  <img src="/images/mountains.jpg" alt="Mountain lake beneath a clear sky">
+  <img src="/images/gallery/field-note-02-alpine-lake.webp" alt="Alpine lake and forest reflected in still water">
   <div class="camera_caption">
     <div class="fadeFromBottom">
       <h2>Mountain escape</h2>

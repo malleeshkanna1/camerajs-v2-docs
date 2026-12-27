@@ -1,16 +1,18 @@
 import { useMemo, useState } from 'react';
 import { CAMERA_DEFAULTS, CAMERA_EFFECTS, CAMERA_EASINGS } from '@malleeshkanna1/camera-js';
 import CodeBlock from './CodeBlock.jsx';
-import { Code2, Globe, History, Image, Info, Layers3, ListFilter, LoaderCircle, Package, Play, Rocket, Search, SlidersHorizontal, Sparkles, Monitor } from 'lucide-react';
+import { Braces, Code2, Globe, History, Image, Info, Layers3, ListFilter, LoaderCircle, Package, Play, Rocket, Search, SlidersHorizontal, Sparkles, Monitor } from 'lucide-react';
 import React from "react";
 import ChangelogDocs from './ChangelogDocs.jsx';
 import AiDocsCallout from './AiDocsCallout.jsx';
 import BehaviorSupportDocs from './BehaviorSupportDocs.jsx';
+import TypeScriptDocs from './TypeScriptDocs.jsx';
 
 const tabs = [
   ['Quick Start', Rocket],
   ['Features', Sparkles],
   ['APIs', Code2],
+  ['TypeScript', Braces],
   ['Config', SlidersHorizontal],
   ['Changelog', History],
   ['Behavior & Support', Info]
@@ -230,12 +232,12 @@ const groups = {
 };
 
 const npmHtml = `<div class="camera_wrap" id="travel-gallery" aria-label="Coastal and mountain landscapes">
-  <div data-thumb="/images/coast-thumb.jpg">
-    <img src="/images/coast.jpg" alt="Rocky coastline in warm evening light" fetchpriority="high">
+  <div data-thumb="/images/gallery/field-note-03-pacific-coast-thumb.webp">
+    <img src="/images/gallery/field-note-03-pacific-coast.webp" alt="Blue ocean waves rolling toward a sandy shoreline" fetchpriority="high">
     <div class="camera_caption"><div><h2>Open water</h2></div></div>
   </div>
-  <div data-thumb="/images/mountains-thumb.jpg">
-    <img src="/images/mountains.jpg" alt="Mountain lake beneath a clear morning sky" loading="lazy">
+  <div data-thumb="/images/gallery/field-note-02-alpine-lake-thumb.webp">
+    <img src="/images/gallery/field-note-02-alpine-lake.webp" alt="Alpine lake and forest reflected in still water" loading="lazy">
   </div>
 </div>`;
 
@@ -255,12 +257,12 @@ gallery.pause();`;
 const cdnHtml = `<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@malleeshkanna1/camera-js@2.0.0/camera.min.css">
 
 <div class="camera_wrap" id="travel-gallery" aria-label="Coastal and mountain landscapes">
-  <div data-thumb="/images/coast-thumb.jpg">
-    <img src="/images/coast.jpg" alt="Rocky coastline in warm evening light" fetchpriority="high">
+  <div data-thumb="/images/gallery/field-note-03-pacific-coast-thumb.webp">
+    <img src="/images/gallery/field-note-03-pacific-coast.webp" alt="Blue ocean waves rolling toward a sandy shoreline" fetchpriority="high">
     <div class="camera_caption"><div><h2>Open water</h2></div></div>
   </div>
-  <div data-thumb="/images/mountains-thumb.jpg">
-    <img src="/images/mountains.jpg" alt="Mountain lake beneath a clear morning sky" loading="lazy">
+  <div data-thumb="/images/gallery/field-note-02-alpine-lake-thumb.webp">
+    <img src="/images/gallery/field-note-02-alpine-lake.webp" alt="Alpine lake and forest reflected in still water" loading="lazy">
   </div>
 </div>`;
 
@@ -274,7 +276,7 @@ const cdnJs = `<script type="module">
 </script>`;
 
 const captionAnimationMarkup = `<div data-easing="easeOutExpo">
-  <img src="/images/mountains.jpg" alt="Mountain lake beneath a clear sky">
+  <img src="/images/gallery/field-note-02-alpine-lake.webp" alt="Alpine lake and forest reflected in still water">
   <div class="camera_caption">
     <div class="fadeFromBottom">
       <h2>Mountain escape</h2>
@@ -315,14 +317,14 @@ function QuickStart() {
 }
 
 function Features() {
-  const slideMarkup = `<div data-src="/images/coast.jpg"
-     data-thumb="/images/coast-thumb.jpg"
+  const slideMarkup = `<div data-src="/images/gallery/field-note-03-pacific-coast.webp"
+     data-thumb="/images/gallery/field-note-03-pacific-coast-thumb.webp"
      data-alt="Coastline at dusk"
      data-fx="simpleFade"
      data-time="5500">
   <div class="camera_caption"><div><h2>Open water</h2></div></div>
 </div>`;
-  const linkedSlideMarkup = `<div data-src="/images/coast.jpg"
+  const linkedSlideMarkup = `<div data-src="/images/gallery/field-note-01-dolomites.webp"
      data-alt="Coastline at dusk"
      data-link="https://example.com/coast-story"
      data-target="_blank">
@@ -330,8 +332,8 @@ function Features() {
 </div>
 
 <!-- Use data-target="_self" to open in this tab. -->`;
-  const iframeMarkup = `<div data-src="/images/film-cover.jpg"
-     data-alt="Film cover"
+  const iframeMarkup = `<div data-src="/images/gallery/field-note-06-first-light.webp"
+     data-alt="Sunrise over a misty green field"
      data-video="hide">
   <iframe data-src="https://www.youtube-nocookie.com/embed/VIDEO_ID"></iframe>
   <div class="camera_caption">
@@ -371,21 +373,6 @@ gallery.setOptions({ autoAdvance: false });
 gallery.play();
 gallery.pause();
 gallery.destroy();`;
-  const typescriptExample = `import Camera, { type CameraOptions } from '@malleeshkanna1/camera-js';
-import '@malleeshkanna1/camera-js/camera.css';
-
-const options: CameraOptions = {
-  fx: 'mosaic',
-  imageMotion: 'panLeft',
-  thumbnailsPosition: 'right',
-  navigationSize: 30
-};
-
-const host = document.querySelector('#gallery');
-if (host) {
-  const gallery = Camera(host, options);
-  gallery.next();
-}`;
   return <div className="docs-content api-docs-content">
     <div className="docs-intro-row"><div><span className="docs-kicker">VANILLA JAVASCRIPT API</span><h3>Use the same API anywhere.</h3></div><p>The library works with selectors and DOM elements. Initialize it after the host markup is in the page.</p></div>
     <div className="api-docs-layout">
@@ -394,8 +381,6 @@ if (host) {
     </div>
     <div className="docs-callout"><Info aria-hidden="true" /><strong>Named exports</strong><span>Construct <code>CameraSlideshow</code> with <code>new CameraSlideshow(element, options, callback)</code>; the class accepts a DOM element, with options and callback optional. You can also use the <code>Camera(...)</code> factory. <code>CAMERA_DEFAULTS</code> contains the default options; <code>CAMERA_EFFECTS</code> and <code>CAMERA_EASINGS</code> list the built-in transition and easing names. In a browser, the module also registers <code>window.Camera</code> with <code>init</code>, <code>Slideshow</code>, <code>effects</code>, and <code>defaults</code>. Use ESM imports in TypeScript; the global namespace is not declared in the package types.</span></div>
     <CodeBlock label="LIFECYCLE EXAMPLE" code={apiExample} />
-    <div className="docs-callout"><Info aria-hidden="true" /><strong>TypeScript support</strong><span>Declarations ship with the npm package, so editors suggest options and TypeScript checks their value types. Pass a React ref element or Angular <code>ElementRef.nativeElement</code> to the same API; no framework-specific wrapper is required.</span></div>
-    <CodeBlock label="TYPESCRIPT OPTIONS" language="typescript" code={typescriptExample} />
   </div>;
 }
 
@@ -430,6 +415,7 @@ export default function DocumentationSection() {
     ['Quick Start', <QuickStart />],
     ['Features', <Features />],
     ['APIs', <ApiDocs />],
+    ['TypeScript', <TypeScriptDocs />],
     ['Config', <ConfigDocs />],
     ['Changelog', <ChangelogDocs />],
     ['Behavior & Support', <BehaviorSupportDocs />]

@@ -423,6 +423,18 @@ main { max-width: 1680px; margin: 0 auto; overflow: hidden; background: #f4f5f0;
 .api-method-list article, .api-callback-list article { padding: .62rem 0; border-top: 1px solid #e8eee7; }
 .api-method-list article code, .api-callback-list article code { color: #315b49; font: 600 .62rem 'DM Mono', monospace; }
 .api-method-list article p, .api-callback-list article p { margin: .28rem 0 0; color: #78847c; font-size: .64rem; line-height: 1.55; }
+.typescript-examples { display: grid; gap: .8rem; margin: .85rem 0 1.1rem; }
+.typescript-example-card { display: grid; grid-template-columns: minmax(13rem, .7fr) minmax(0, 1.3fr); gap: .85rem; align-items: start; padding: 1rem; background: #f8faf7; border: 1px solid #e6ebe4; border-radius: .4rem; }
+.typescript-example-card h4, .typescript-reference h4 { margin: .25rem 0 .4rem; color: #294638; font-size: .84rem; }
+.typescript-example-card p, .typescript-reference > div:first-child > p { margin: 0; color: #78847c; font-size: .66rem; line-height: 1.6; }
+.typescript-example-card p code, .typescript-reference p code { padding: .12rem .25rem; color: #315b49; background: #edf3ed; border-radius: 2px; font: .9em 'DM Mono', monospace; }
+.typescript-reference { display: grid; gap: .65rem; margin: 1.2rem 0; padding-top: 1rem; border-top: 1px solid #e6ece5; }
+.typescript-table-wrap { max-height: min(66vh, 690px); }
+.typescript-type-table { min-width: 720px; }
+.typescript-type-table td:first-child { min-width: 17rem; }
+.typescript-type-table td:first-child code { display: inline-block; }
+.typescript-type-table td:nth-child(2) { min-width: 32rem; max-width: none; color: #6b7971; }
+.typescript-exports { margin-top: 1rem; }
 .config-tools { display: flex; align-items: center; gap: .55rem; margin-bottom: .7rem; }
 .config-search, .config-filter { position: relative; }
 .config-search { flex: 1 1 15rem; }
@@ -507,6 +519,7 @@ main { max-width: 1680px; margin: 0 auto; overflow: hidden; background: #f4f5f0;
   .docs-code-block pre code.hljs { font-size: .57rem; }
   .docs-callout { align-items: flex-start; flex-direction: column; gap: .4rem; }
   .docs-feature-grid, .api-docs-layout, .behavior-topic-grid { grid-template-columns: 1fr; }
+  .typescript-example-card { grid-template-columns: 1fr; }
   .changelog-entry { grid-template-columns: 1.8rem minmax(0, 1fr); gap: .55rem; }
   .changelog-list::before { left: .88rem; }
   .changelog-marker { width: 1.8rem; height: 1.8rem; }

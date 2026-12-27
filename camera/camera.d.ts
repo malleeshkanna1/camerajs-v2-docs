@@ -92,7 +92,7 @@ export interface CameraOptions {
   pagination?: boolean;
   paginationInside?: boolean;
   paginationColor?: CameraColor;
-  paginationActiveColor?: CameraColor | '';
+  paginationActiveColor?: CameraColor;
   playPause?: boolean;
   pauseOnClick?: boolean;
   pieDiameter?: number;
@@ -105,6 +105,7 @@ export interface CameraOptions {
   thumbnails?: boolean;
   thumbnailsPosition?: CameraPosition;
   thumbnailSize?: number;
+  thumbnailActiveBorderColor?: CameraColor;
   playPausePosition?: CameraCorner;
   playPauseSize?: number;
   paginationPosition?: 'top' | 'bottom';

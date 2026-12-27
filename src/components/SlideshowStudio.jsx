@@ -1,7 +1,7 @@
 import { CAMERA_DEFAULTS, CAMERA_EFFECTS } from "@malleeshkanna1/camera-js";
 import { Code2, Copy, Monitor, RotateCcw, Smartphone, Sparkles, Tablet } from 'lucide-react';
 import { Toggle, Field, ColorField } from "./FieldControls.jsx";
-import React from "react";
+import React from 'react';
 
 const cornerRevealEffects = new Set([
   'topLeftBottomRight', 'bottomRightTopLeft', 'bottomLeftTopRight', 'topRightBottomLeft'
@@ -48,6 +48,7 @@ export default function SlideshowStudio({ options, change, reset, copyConfigurat
     change('controlsOnHover', value === 'hidden');
     change('mobileNavHover', '');
   }
+
   return (
     <section className="studio-section" id="playground">
       <div className="section-heading">
@@ -65,7 +66,7 @@ export default function SlideshowStudio({ options, change, reset, copyConfigurat
           </div>
           <div className={`preview-frame preview-${sizeMode}`}>
             <div className="preview-inner" hidden={sizeMode === 'code'}>
-              <div className="camera_wrap camera_azure_skin" ref={sliderRef} aria-label="Travel photo slideshow">
+              <div className="camera_wrap" ref={sliderRef} aria-label="Travel photo slideshow">
               </div>
             </div>
             {sizeMode === 'code' ? <div className="config-preview">
@@ -107,7 +108,7 @@ export default function SlideshowStudio({ options, change, reset, copyConfigurat
             </div>
           </div>
           <div className="panel-scroll">
-            <SettingGroup number="01" title="Effect & colors" className="quick-setup">
+            <SettingGroup number="01" title="Transition effect" className="quick-setup">
               <Field label="Transition effect">
                 <select value={customEffect ? 'custom' : options.fx} onChange={(event) => chooseEffect(event.target.value)}>
                   <option value="random">Random</option>
@@ -121,14 +122,24 @@ export default function SlideshowStudio({ options, change, reset, copyConfigurat
               <Field label="Image brightness" value={options.imageBrightness} suffix={`${options.imageBrightness}%`}>
                 <input type="range" min="0" max="100" step="1" aria-label="Image brightness percentage" value={options.imageBrightness} onChange={(event) => change('imageBrightness', Number(event.target.value))} />
               </Field>
+            </SettingGroup>
+
+            <SettingGroup number="02" title="Colors">
               <ColorField label="Caption background" value={options.captionBgColor} fallback="#183a31" onChange={(value) => change('captionBgColor', value)} />
               <ColorField label="Control background" value={options.controlBgColor} fallback="#183a31" onChange={(value) => change('controlBgColor', value)} />
               <ColorField label="Control icon color" value={options.controlColor} fallback="#ffffff" onChange={(value) => change('controlColor', value)} />
+              <ColorField label="Control border color" value={options.controlBorderColor} fallback="#ffffff" allowTransparent onChange={(value) => change('controlBorderColor', value)} />
+              <ColorField label="Hover background" value={options.controlHoverBgColor} fallback="#ffffff" allowTransparent onChange={(value) => change('controlHoverBgColor', value)} />
+              <ColorField label="Hover icon color" value={options.controlHoverColor} fallback="#173c33" onChange={(value) => change('controlHoverColor', value)} />
+              <ColorField label="Hover border color" value={options.controlHoverBorderColor} fallback="#ffffff" allowTransparent onChange={(value) => change('controlHoverBorderColor', value)} />
               <ColorField label="Pagination dot color" value={options.paginationColor} fallback="#566663" onChange={(value) => change('paginationColor', value)} />
-              <ColorField label="Active dot color" value={options.paginationActiveColor} fallback="#70c8ed" allowTheme onChange={(value) => change('paginationActiveColor', value)} />
+              <ColorField label="Active dot color" value={options.paginationActiveColor} fallback="#85ddc8" onChange={(value) => change('paginationActiveColor', value)} />
+              <ColorField label="Thumbnail highlight border" value={options.thumbnailActiveBorderColor} fallback="#1e5249" onChange={(value) => change('thumbnailActiveBorderColor', value)} />
+              <ColorField label="Timer color" value={options.loaderColor} fallback="#d9fff4" onChange={(value) => change('loaderColor', value)} />
+              <ColorField label="Timer background" value={options.loaderBgColor} fallback="#14221f" allowTransparent onChange={(value) => change('loaderBgColor', value)} />
             </SettingGroup>
 
-            <SettingGroup number="02" title="Playback & loading">
+            <SettingGroup number="03" title="Playback & loading">
               <Toggle label="Auto advance" hint="Move to the next slide on a timer" checked={options.autoAdvance} onChange={(value) => change('autoAdvance', value)} />
               <Toggle label="Mobile autoplay" checked={options.mobileAutoAdvance} onChange={(value) => change('mobileAutoAdvance', value)} />
               <Toggle label="Pause on hover" checked={options.hover} onChange={(value) => change('hover', value)} />
@@ -157,7 +168,7 @@ export default function SlideshowStudio({ options, change, reset, copyConfigurat
               <Toggle label="CDN image loading spinner" hint="Show while the next slide image downloads" checked={options.loadingSpinner} onChange={(value) => change('loadingSpinner', value)} />
             </SettingGroup>
 
-            <SettingGroup number="03" title="Controls & navigation">
+            <SettingGroup number="04" title="Controls & navigation">
               <Toggle label="Previous / next" checked={options.navigation} onChange={(value) => change('navigation', value)} />
               <Toggle label="Pagination dots" checked={options.pagination} onChange={(value) => change('pagination', value)} />
               <Toggle label="Thumbnail strip" checked={options.thumbnails} onChange={(value) => change('thumbnails', value)} />
@@ -170,7 +181,7 @@ export default function SlideshowStudio({ options, change, reset, copyConfigurat
               </Field>
             </SettingGroup>
 
-            <SettingGroup number="04" title="Image & motion">
+            <SettingGroup number="05" title="Image & motion">
               <Field label="Image motion">
                 <select value={options.imageMotion} onChange={(event) => change('imageMotion', event.target.value)}>
                   <option value="none">Off</option><option value="panLeft">Slow pan left</option><option value="panRight">Slow pan right</option><option value="panUp">Slow pan up</option><option value="panDown">Slow pan down</option>
@@ -198,7 +209,7 @@ export default function SlideshowStudio({ options, change, reset, copyConfigurat
               </Field>
             </SettingGroup>
 
-            <SettingGroup number="05" title="Layout & control size">
+            <SettingGroup number="06" title="Layout & control size">
               <Field label="Thumbnail position">
                 <select value={options.thumbnailsPosition} onChange={(event) => change('thumbnailsPosition', event.target.value)}>{['bottom', 'top', 'left', 'right'].map((value) => <option key={value} value={value}>{value}</option>)}</select>
               </Field>
@@ -238,12 +249,6 @@ export default function SlideshowStudio({ options, change, reset, copyConfigurat
             <section className="advanced-settings">
               <h4 className="advanced-heading">Advanced options</h4>
               <div className="advanced-grid">
-                <ColorField label="Timer color" value={options.loaderColor} fallback="#d9fff4" onChange={(value) => change('loaderColor', value)} />
-                <ColorField label="Timer background" value={options.loaderBgColor} fallback="#14221f" allowTransparent onChange={(value) => change('loaderBgColor', value)} />
-                <ColorField label="Control border color" value={options.controlBorderColor} fallback="#ffffff" allowTransparent onChange={(value) => change('controlBorderColor', value)} />
-                <ColorField label="Hover background" value={options.controlHoverBgColor} fallback="#ffffff" allowTransparent onChange={(value) => change('controlHoverBgColor', value)} />
-                <ColorField label="Hover icon color" value={options.controlHoverColor} fallback="#173c33" onChange={(value) => change('controlHoverColor', value)} />
-                <ColorField label="Hover border color" value={options.controlHoverBorderColor} fallback="#ffffff" allowTransparent onChange={(value) => change('controlHoverBorderColor', value)} />
                 <Field label="Control border width" value={options.controlBorderWidth} suffix={`${options.controlBorderWidth} px`}>
                   <input type="range" min="0" max="4" step="1" value={options.controlBorderWidth} onChange={(event) => change('controlBorderWidth', Number(event.target.value))} />
                 </Field>

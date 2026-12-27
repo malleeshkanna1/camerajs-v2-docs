@@ -260,7 +260,7 @@ random selects from this list. A comma-separated list selects randomly from the 
 | mobileNavHover | true | Boolean or empty string; mobile override for navigationHover; empty string inherits it. |
 | controlsOnHover | false | Boolean; fade navigation, play/pause, pagination, and thumbnail controls until pointer hover or keyboard focus. They are shown for touch interaction; on devices without hover they remain visible. |
 
-Control icons are inline SVG. Base and hover colors and border width also style thumbnail-scroll and video buttons. `controlRadius` applies to thumbnail-scroll and video Close buttons; `videoButtonRadius` controls the caption Play button. Opacity settings affect previous, next, and play/pause buttons, not thumbnail or video controls. Keyboard focus adds a visible outline; hover color settings are applied on pointer hover. The demo configuration controls set these values; radius is not configured through a --camera-control-radius CSS variable.
+Control icons are inline SVG. Base and hover colors and border width also style thumbnail-scroll and video buttons. `controlRadius` applies to thumbnail-scroll and video Close buttons; `videoButtonRadius` controls the caption Play button. Opacity settings affect previous, next, and play/pause buttons, not thumbnail or video controls. Hover color settings are applied on pointer hover. The demo configuration controls set these values; radius is not configured through a --camera-control-radius CSS variable.
 
 ### Pagination and thumbnails
 
@@ -272,11 +272,12 @@ Control icons are inline SVG. Base and hover colors and border width also style 
 | paginationSize | 7 | Dot diameter in pixels, clamped from 4 to 14. The current dot is wider than inactive dots. |
 | paginationGap | 4 | Gap in pixels between dots, clamped from 0 to 16. |
 | paginationColor | #566663 | CSS color of inactive dots. |
-| paginationActiveColor | empty string | CSS color for current dot; empty string uses the active accent color. |
+| paginationActiveColor | #85ddc8 | CSS color for the current pagination dot. |
 | thumbnails | false | Boolean; show or hide the thumbnail rail. |
 | mobileThumbnails | true | Boolean; mobile/narrow stage override for thumbnail visibility. |
 | thumbnailsPosition | bottom | top, bottom, left, or right. The rail occupies separate layout space, not an overlay. |
 | thumbnailSize | 96 | Thumbnail width in pixels, clamped from 56 to 180. Thumbnail height is calculated at 62.5% of its width. |
+| thumbnailActiveBorderColor | #1e5249 | CSS color for the selected thumbnail's outline. |
 
 Thumbnails have scroll controls when the strip overflows. Selecting a thumbnail or pagination button selects that slide. Thumbnail image elements use lazy loading. Pagination placement is only top or bottom; paginationInside controls whether the row is inside the stage.
 

@@ -65,7 +65,7 @@ export const CAMERA_DEFAULTS = {
   pagination: true,
   paginationInside: false,
   paginationColor: '#566663',
-  paginationActiveColor: '',
+  paginationActiveColor: '#85ddc8',
   playPause: true,
   pauseOnClick: true,
   pieDiameter: 38,
@@ -78,6 +78,7 @@ export const CAMERA_DEFAULTS = {
   thumbnails: false,
   thumbnailsPosition: 'bottom',
   thumbnailSize: 96,
+  thumbnailActiveBorderColor: '#1e5249',
   playPausePosition: 'topLeft',
   playPauseSize: 30,
   paginationPosition: 'bottom',
@@ -841,9 +842,8 @@ export class CameraSlideshow {
     this.element.style.setProperty('--camera-pagination-dot-size', `${dotSize}px`);
     this.element.style.setProperty('--camera-pagination-current-size', `${Math.round(dotSize * 2.3)}px`);
     this.element.style.setProperty('--camera-pagination-color', cssColor(options.paginationColor, '#566663'));
-    const paginationActiveColor = String(options.paginationActiveColor ?? '').trim();
-    if (paginationActiveColor) this.element.style.setProperty('--camera-pagination-active-color', cssColor(paginationActiveColor, '#85ddc8'));
-    else this.element.style.removeProperty('--camera-pagination-active-color');
+    this.element.style.setProperty('--camera-pagination-active-color', cssColor(options.paginationActiveColor, '#85ddc8'));
+    this.element.style.setProperty('--camera-thumb-active-border-color', cssColor(options.thumbnailActiveBorderColor, '#1e5249'));
     const paginationGap = Number(options.paginationGap);
     this.element.style.setProperty('--camera-pagination-gap', `${clamp(Number.isFinite(paginationGap) ? paginationGap : 4, 0, 16)}px`);
     const isVerticalThumbs = ['left', 'right'].includes(this.element.dataset.thumbnailsPosition);

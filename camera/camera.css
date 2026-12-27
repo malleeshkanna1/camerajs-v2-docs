@@ -24,6 +24,7 @@
   --camera-thumb-width: 96px;
   --camera-thumb-height: 60px;
   --camera-thumb-rail-width: 120px;
+  --camera-thumb-active-border-color: #1e5249;
   --camera-play-size: 30px;
   --camera-pagination-dot-size: 7px;
   --camera-pagination-current-size: 16px;
@@ -553,7 +554,7 @@
 .camera_wrap[data-thumbnails-position="right"] .camera_thumb_button:hover { transform: translateX(2px); }
 .camera_wrap[data-thumbnails-position="left"] .camera_thumb_button,
 .camera_wrap[data-thumbnails-position="right"] .camera_thumb_button { width: 100%; height: var(--camera-thumb-height); }
-.camera_thumb_button[aria-current="true"] { border-color: #1e5249; }
+.camera_thumb_button[aria-current="true"] { border-color: var(--camera-thumb-active-border-color, #1e5249); }
 .camera_thumb_button img {
   width: 100%;
   height: 100%;
@@ -718,38 +719,6 @@
   border: 0;
 }
 .camera_video.is-playing iframe { display: block; }
-
-.camera_amber_skin { --camera-accent: #f5b84e; }
-.camera_ash_skin { --camera-accent: #a5a8a9; }
-.camera_azure_skin { --camera-accent: #70c8ed; }
-.camera_beige_skin { --camera-accent: #e1c9a4; }
-.camera_black_skin { --camera-accent: #d9dedb; }
-.camera_blue_skin { --camera-accent: #5e91ed; }
-.camera_brown_skin { --camera-accent: #b88765; }
-.camera_burgundy_skin { --camera-accent: #d6778e; }
-.camera_charcoal_skin { --camera-accent: #aab8b7; }
-.camera_chocolate_skin { --camera-accent: #c58e65; }
-.camera_coffee_skin { --camera-accent: #d3a783; }
-.camera_cyan_skin { --camera-accent: #55d8dc; }
-.camera_fuchsia_skin { --camera-accent: #ed78d1; }
-.camera_gold_skin { --camera-accent: #e5c766; }
-.camera_green_skin { --camera-accent: #6bc78a; }
-.camera_grey_skin { --camera-accent: #c3c8c7; }
-.camera_indigo_skin { --camera-accent: #8985e5; }
-.camera_khaki_skin { --camera-accent: #b7b789; }
-.camera_lime_skin { --camera-accent: #c0e36c; }
-.camera_magenta_skin { --camera-accent: #e96caf; }
-.camera_maroon_skin { --camera-accent: #d37c91; }
-.camera_orange_skin { --camera-accent: #f1995a; }
-.camera_olive_skin { --camera-accent: #9eb05e; }
-.camera_pink_skin { --camera-accent: #e99bb6; }
-.camera_pistachio_skin { --camera-accent: #9ad3ad; }
-.camera_red_skin { --camera-accent: #f06f6d; }
-.camera_tangerine_skin { --camera-accent: #f4a144; }
-.camera_turquoise_skin { --camera-accent: #55d2c9; }
-.camera_violet_skin { --camera-accent: #a68ce8; }
-.camera_white_skin { --camera-accent: #fff; }
-.camera_yellow_skin { --camera-accent: #ecd968; }
 
 @container (max-width: 680px) {
   .cameraContent { padding: clamp(.8rem, 5cqw, 1.75rem); }

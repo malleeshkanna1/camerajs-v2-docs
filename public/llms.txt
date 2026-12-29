@@ -21,7 +21,7 @@ Install from npm:
 npm i @malleeshkanna1/camera-js
 ~~~~
 
-The npm and jsDelivr examples in this guide use the published @malleeshkanna1/camera-js version 2.0.0 package.
+The npm and jsDelivr examples in this guide use the published @malleeshkanna1/camera-js version 2.0.3 package.
 
 ES module usage:
 
@@ -40,7 +40,7 @@ The package also exports @malleeshkanna1/camera-js/camera.min.css. The default J
 Use from a CDN with a native browser module:
 
 ~~~~html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@malleeshkanna1/camera-js@2.0.0/camera.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@malleeshkanna1/camera-js@2.0.3/camera.min.css">
 
 <div class="camera_wrap" id="gallery" aria-label="Coastal and mountain landscapes">
   <div data-thumb="/images/gallery/field-note-03-pacific-coast-thumb.webp">
@@ -52,12 +52,12 @@ Use from a CDN with a native browser module:
 </div>
 
 <script type="module">
-  import Camera from 'https://cdn.jsdelivr.net/npm/@malleeshkanna1/camera-js@2.0.0/camera.min.js';
+  import Camera from 'https://cdn.jsdelivr.net/npm/@malleeshkanna1/camera-js@2.0.3/camera.min.js';
   const slideshow = Camera('#gallery', { fx: 'random' });
 </script>
 ~~~~
 
-The CDN example uses the @malleeshkanna1/camera-js package's version 2.0.0 URL. Pin the version used by an application rather than relying on an unversioned URL.
+The CDN example uses the @malleeshkanna1/camera-js package's version 2.0.3 URL. Pin the version used by an application rather than relying on an unversioned URL.
 
 ## Markup and slide data
 

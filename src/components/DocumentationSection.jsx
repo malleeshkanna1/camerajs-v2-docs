@@ -7,6 +7,7 @@ import ChangelogDocs from './ChangelogDocs.jsx';
 import AiDocsCallout from './AiDocsCallout.jsx';
 import BehaviorSupportDocs from './BehaviorSupportDocs.jsx';
 import TypeScriptDocs from './TypeScriptDocs.jsx';
+import { CAMERA_CDN_BASE, CAMERA_PACKAGE_VERSION } from '../data/packageInfo.js';
 
 const tabs = [
   ['Quick Start', Rocket],
@@ -257,7 +258,7 @@ const gallery = Camera('#travel-gallery', {
 gallery.next();
 gallery.pause();`;
 
-const cdnHtml = `<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@malleeshkanna1/camera-js@2.0.0/camera.min.css">
+const cdnHtml = `<link rel="stylesheet" href="${CAMERA_CDN_BASE}/camera.min.css">
 
 <div class="camera_wrap" id="travel-gallery" aria-label="Coastal and mountain landscapes">
   <div data-thumb="/images/gallery/field-note-03-pacific-coast-thumb.webp">
@@ -270,7 +271,7 @@ const cdnHtml = `<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@mall
 </div>`;
 
 const cdnJs = `<script type="module">
-  import Camera from 'https://cdn.jsdelivr.net/npm/@malleeshkanna1/camera-js@2.0.0/camera.min.js';
+  import Camera from '${CAMERA_CDN_BASE}/camera.min.js';
 
   const gallery = Camera('#travel-gallery', {
     fx: 'random',
@@ -298,7 +299,7 @@ function QuickStart() {
   return <div className="docs-content quick-start-content">
     <div className="docs-intro-row">
       <div><span className="docs-kicker">GET STARTED</span><h3>Two ways to add Camera.</h3></div>
-      <p>Install CameraJS V2 from npm or load the published <code>@malleeshkanna1/camera-js@2.0.0</code> files from jsDelivr. Both examples below use this release.</p>
+      <p>Install CameraJS V2 from npm or load the published <code>@malleeshkanna1/camera-js@{CAMERA_PACKAGE_VERSION}</code> files from jsDelivr. Both examples below use this release.</p>
     </div>
     <div className="docs-subtabs" role="tablist" aria-label="Installation method">
       {['npm', 'CDN'].map((item) => {

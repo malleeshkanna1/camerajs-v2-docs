@@ -1,6 +1,6 @@
 {
   "name": "@malleeshkanna1/camera-js",
-  "version": "2.0.1",
+  "version": "2.0.3",
   "license": "MIT",
   "type": "module",
   "types": "./camera.d.ts",
@@ -41,6 +41,9 @@
     "./camera.css",
     "./camera.min.css"
   ],
+  "scripts": {
+    "prepack": "node ../scripts/sync-package-version.mjs"
+  },
   "repository": {
     "type": "git",
     "url": "https://github.com/malleeshkanna1/camerajs-v2-docs.git",

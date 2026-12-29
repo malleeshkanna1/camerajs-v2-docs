@@ -1,10 +1,8 @@
 # CameraJS V2
 
-**CameraJS V2.0.0** is a responsive slideshow rebuilt with Vanilla JavaScript. It has no jQuery dependency.
+**CameraJS V2** is now available on npm. It is a responsive slideshow rebuilt with Vanilla JavaScript and has no jQuery dependency.
 
 Documentation: [camerajs.malleeshkanna.in](https://camerajs.malleeshkanna.in)
-
-**Release date:** 01 Jan 2027
 
 ## Original Camera
 
@@ -58,10 +56,10 @@ gallery.next();
 
 ## Use from a CDN
 
-Load the stylesheet and JavaScript module from jsDelivr. The versioned URLs below are for **2.0.0**; change the version when using another release.
+Load the stylesheet and JavaScript module from jsDelivr. The versioned URLs below use the currently published **2.0.3** release; update the version when using a newer published release.
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@malleeshkanna1/camera-js@2.0.0/camera.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@malleeshkanna1/camera-js@2.0.3/camera.min.css">
 
 <div class="camera_wrap" id="travel-gallery" aria-label="Travel photographs">
   <div>
@@ -76,7 +74,7 @@ Load the stylesheet and JavaScript module from jsDelivr. The versioned URLs belo
 </div>
 
 <script type="module">
-  import Camera from 'https://cdn.jsdelivr.net/npm/@malleeshkanna1/camera-js@2.0.0/camera.min.js';
+  import Camera from 'https://cdn.jsdelivr.net/npm/@malleeshkanna1/camera-js@2.0.3/camera.min.js';
 
   const gallery = Camera('#travel-gallery', {
     fx: 'random',

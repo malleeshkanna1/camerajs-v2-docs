@@ -1,9 +1,11 @@
 {
   "name": "camera-slideshow-demo",
   "private": true,
-  "version": "2.0.0",
+  "version": "2.0.3",
   "type": "module",
   "scripts": {
+    "predev": "node scripts/sync-package-version.mjs",
+    "prebuild": "node scripts/sync-package-version.mjs",
     "dev": "vite --host 0.0.0.0",
     "start": "npm run build:static && node dist/server.js",
     "serve": "node dist/server.js",

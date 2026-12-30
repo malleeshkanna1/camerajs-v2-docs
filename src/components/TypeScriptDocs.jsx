@@ -1,5 +1,6 @@
 import React from 'react';
 import CodeBlock from './CodeBlock.jsx';
+import { CAMERA_PACKAGE_NAME } from '../data/packageInfo.js';
 
 const typeRows = [
   ['CameraOptions', 'Optional initialization and setOptions/update values. See Config for all defaults and accepted values.'],
@@ -22,8 +23,8 @@ const vanillaExample = `import Camera, {
   type CameraEffect,
   type CameraEasing,
   type CameraOptions
-} from '@malleeshkanna1/camera-js';
-import '@malleeshkanna1/camera-js/camera.css';
+} from '${CAMERA_PACKAGE_NAME}';
+import '${CAMERA_PACKAGE_NAME}/camera.css';
 
 const effect: CameraEffect = 'mosaic';
 const easing: CameraEasing = 'easeOutExpo';
@@ -44,8 +45,8 @@ if (host) {
 }`;
 
 const reactExample = `import { useEffect, useRef } from 'react';
-import Camera, { type CameraOptions } from '@malleeshkanna1/camera-js';
-import '@malleeshkanna1/camera-js/camera.css';
+import Camera, { type CameraOptions } from '${CAMERA_PACKAGE_NAME}';
+import '${CAMERA_PACKAGE_NAME}/camera.css';
 
 const options: CameraOptions = {
   fx: 'mosaic',
@@ -72,7 +73,7 @@ const apiExample = `import Camera, {
   type CameraOptions,
   type CameraTarget,
   type CameraSlideshow
-} from '@malleeshkanna1/camera-js';
+} from '${CAMERA_PACKAGE_NAME}';
 
 const host = document.querySelector('#gallery');
 const target: CameraTarget | null = host;

@@ -1,10 +1,11 @@
 
 import React from "react";
 import { ArrowUpRight } from 'lucide-react';
+import { SITE_CONFIG } from '../data/packageInfo.js';
 
 function Wordmark() {
   return (
-    <a className="wordmark" href="#top" aria-label="Camera V2 home">
+    <a className="wordmark" href="#top" aria-label={`${SITE_CONFIG.siteName} home`}>
       <img
         className="camera-brand-logo"
         src="/camera-pixedelic-logo.png"

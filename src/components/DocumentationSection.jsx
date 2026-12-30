@@ -7,7 +7,7 @@ import ChangelogDocs from './ChangelogDocs.jsx';
 import AiDocsCallout from './AiDocsCallout.jsx';
 import BehaviorSupportDocs from './BehaviorSupportDocs.jsx';
 import TypeScriptDocs from './TypeScriptDocs.jsx';
-import { CAMERA_CDN_BASE, CAMERA_PACKAGE_VERSION } from '../data/packageInfo.js';
+import { CAMERA_CDN_BASE, CAMERA_PACKAGE_NAME, CAMERA_PACKAGE_VERSION } from '../data/packageInfo.js';
 
 const tabs = [
   ['Quick Start', Rocket],
@@ -245,8 +245,8 @@ const npmHtml = `<div class="camera_wrap" id="travel-gallery" aria-label="Coasta
   </div>
 </div>`;
 
-const npmJs = `import Camera from '@malleeshkanna1/camera-js';
-import '@malleeshkanna1/camera-js/camera.min.css';
+const npmJs = `import Camera from '${CAMERA_PACKAGE_NAME}';
+import '${CAMERA_PACKAGE_NAME}/camera.min.css';
 
 const gallery = Camera('#travel-gallery', {
   fx: 'random',
@@ -299,22 +299,29 @@ function QuickStart() {
   return <div className="docs-content quick-start-content">
     <div className="docs-intro-row">
       <div><span className="docs-kicker">GET STARTED</span><h3>Two ways to add Camera.</h3></div>
-      <p>Install CameraJS V2 from npm or load the published <code>@malleeshkanna1/camera-js@{CAMERA_PACKAGE_VERSION}</code> files from jsDelivr. Both examples below use this release.</p>
+      <p>Install CameraJS V2 from npm or load the published <code>{CAMERA_PACKAGE_NAME}@{CAMERA_PACKAGE_VERSION}</code> files from jsDelivr. Both examples below use this release.</p>
     </div>
     <div className="docs-subtabs" role="tablist" aria-label="Installation method">
       {['npm', 'CDN'].map((item) => {
         const Icon = item === 'npm' ? Package : Globe;
-        return <button type="button" role="tab" aria-selected={method === item.toLowerCase()} className={method === item.toLowerCase() ? 'selected' : ''} onClick={() => setMethod(item.toLowerCase())} key={item}><Icon aria-hidden="true" />{item}</button>;
+        const tabId = `quick-start-tab-${item.toLowerCase()}`;
+        const panelId = `quick-start-panel-${item.toLowerCase()}`;
+        return <button id={tabId} type="button" role="tab" aria-controls={panelId} aria-selected={method === item.toLowerCase()} tabIndex={method === item.toLowerCase() ? 0 : -1} className={method === item.toLowerCase() ? 'selected' : ''} onClick={() => setMethod(item.toLowerCase())} key={item}><Icon aria-hidden="true" />{item}</button>;
       })}
     </div>
-    {method === 'npm' ? <div className="quick-steps">
-      <article className="quick-step"><span className="step-number">01</span><div><h4>Install the package</h4><p>Install Camera V2 in your project, then import its default JavaScript entry and stylesheet.</p><CodeBlock label="TERMINAL" language="bash" code="npm i @malleeshkanna1/camera-js" /></div></article>
+    <div id="quick-start-panel-npm" className="quick-steps" role="tabpanel" aria-labelledby="quick-start-tab-npm" hidden={method !== 'npm'}>
+      <article className="quick-step"><span className="step-number">01</span><div><h4>Install the package</h4><p>Install Camera V2 in your project, then import its default JavaScript entry and stylesheet.</p><CodeBlock label="TERMINAL" language="bash" code={`npm i ${CAMERA_PACKAGE_NAME}`} /></div></article>
       <article className="quick-step"><span className="step-number">02</span><div><h4>Add semantic slide markup</h4><p>Start with real <code>&lt;img src&gt;</code> elements and descriptive <code>alt</code> text. Camera reads these directly, so <code>data-src</code> is optional. The image URLs are present in the delivered HTML for crawlers and remain visible if JavaScript does not run. Add <code>data-thumb</code> when you want separate, smaller thumbnail images.</p><CodeBlock label="HTML · SEARCH-FRIENDLY MARKUP" language="xml" code={npmHtml} /></div></article>
       <article className="quick-step"><span className="step-number">03</span><div><h4>Initialize from JavaScript</h4><p>Run after the markup exists in the document. Camera is framework neutral and returns a controller instance.</p><CodeBlock label="JAVASCRIPT MODULE" code={npmJs} /></div></article>
-    </div> : <div className="quick-steps">
+    </div>
+    <div id="quick-start-panel-cdn" className="quick-steps" role="tabpanel" aria-labelledby="quick-start-tab-cdn" hidden={method !== 'cdn'}>
+      <div className="cdn-copy-links">
+        <CodeBlock label="CSS CDN URL" language="plaintext" wrap code={`${CAMERA_CDN_BASE}/camera.min.css`} />
+        <CodeBlock label="JavaScript CDN URL" language="plaintext" wrap code={`${CAMERA_CDN_BASE}/camera.min.js`} />
+      </div>
       <article className="quick-step"><span className="step-number">01</span><div><h4>Add CDN CSS and semantic slide markup</h4><p>Link the stylesheet and put real <code>&lt;img src&gt;</code> elements with descriptive <code>alt</code> text in the page HTML. Camera reads them directly; <code>data-src</code> is optional. This gives crawlers and visitors without JavaScript useful image markup to start from.</p><CodeBlock label="HTML · HEAD + SEARCH-FRIENDLY BODY" language="xml" code={cdnHtml} /></div></article>
       <article className="quick-step"><span className="step-number">02</span><div><h4>Import and initialize Camera</h4><p>This uses a browser native JavaScript module from jsDelivr. Replace the version after publishing a new release.</p><CodeBlock label="HTML MODULE" language="xml" code={cdnJs} /></div></article>
-    </div>}
+    </div>
     <article className="quick-step caption-quick-step"><span className="step-number">✦</span><div><h4>Add a caption entrance</h4><p>Add one slide child like this to the gallery markup above, and put one supported animation class on the caption’s inner element. The animation runs when that slide becomes active. Use <code>data-easing</code> per slide, or update the initialized gallery’s global timing with <code>setOptions()</code>.</p><CodeBlock label="HTML · SLIDE MARKUP" language="xml" code={captionAnimationMarkup} /><CodeBlock label="OPTIONAL · UPDATE EXISTING INSTANCE" code={captionAnimationOptions} /></div></article>
     <div className="docs-callout"><Info aria-hidden="true" /><strong>Search-friendly markup</strong><span>Keep image URLs in HTML <code>src</code> attributes and give each image meaningful <code>alt</code> text. Camera reads both automatically. Use <code>data-thumb</code> for a separate thumbnail, <code>data-link</code> for a slide destination, and <code>.camera_caption</code> for caption content.</span></div>
   </div>;
@@ -367,8 +374,8 @@ function Features() {
 }
 
 function ApiDocs() {
-  const apiExample = `import Camera from '@malleeshkanna1/camera-js';
-import '@malleeshkanna1/camera-js/camera.min.css';
+  const apiExample = `import Camera from '${CAMERA_PACKAGE_NAME}';
+import '${CAMERA_PACKAGE_NAME}/camera.min.css';
 
 const gallery = Camera('#gallery', { fx: 'random' });
 

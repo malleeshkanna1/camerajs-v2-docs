@@ -1,0 +1,18 @@
+{
+  "siteName": "CameraJS V2",
+  "siteUrl": "https://camerajs.malleeshkanna.in",
+  "packageName": "@malleeshkanna1/camera-js",
+  "packageVersion": "2.0.3",
+  "npmPackageUrl": "https://www.npmjs.com/package/@malleeshkanna1/camera-js",
+  "cdnBaseUrlTemplate": "https://cdn.jsdelivr.net/npm/{packageName}@{version}",
+  "downloadUrlTemplate": "https://raw.githubusercontent.com/malleeshkanna1/camerajs-v2-docs/main/downloads/camerajs-{version}-dist.zip",
+  "repositoryUrl": "https://github.com/malleeshkanna1/camerajs-v2-docs",
+  "originalCameraUrl": "https://www.pixedelic.com/plugins/camera/",
+  "originalCameraRepositoryUrl": "https://github.com/pixedelic/Camera",
+  "originalPublisherName": "Pixedelic.com",
+  "originalAuthorName": "Manuel Masia",
+  "maintainerName": "Malleeshkanna",
+  "maintainerLinkedInUrl": "https://www.linkedin.com/in/malleeshkanna/",
+  "unsplashUrl": "https://unsplash.com/",
+  "readmeBannerUrl": "https://raw.githubusercontent.com/malleeshkanna1/camerajs-v2-docs/refs/heads/main/public/images/camera-js-javascript-image-slider-banner.webp"
+}

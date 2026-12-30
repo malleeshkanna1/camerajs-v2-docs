@@ -16,8 +16,9 @@ hljs.registerLanguage('json', json);
 hljs.registerLanguage('css', css);
 hljs.registerLanguage('bash', bash);
 hljs.registerLanguage('typescript', typescript);
+hljs.registerLanguage('plaintext', () => ({ name: 'Plain text', contains: [] }));
 
-export default function CodeBlock({ code, language = 'javascript', label }) {
+export default function CodeBlock({ code, language = 'javascript', label, wrap = false }) {
   const highlighted = useMemo(() => hljs.highlight(code, { language }).value, [code, language]);
   const [copyState, setCopyState] = useState('idle');
   const copyTimer = useRef(null);
@@ -59,6 +60,6 @@ export default function CodeBlock({ code, language = 'javascript', label }) {
       </button>
       <span className="sr-only" aria-live="polite">{copyState === 'copied' ? 'Code copied to clipboard.' : copyState === 'failed' ? 'Could not copy code.' : ''}</span>
     </div>
-    <pre><code className={`hljs language-${language}`} dangerouslySetInnerHTML={{ __html: highlighted }} /></pre>
+    <pre className={wrap ? 'docs-code-wrap' : undefined}><code className={`hljs language-${language}`} dangerouslySetInnerHTML={{ __html: highlighted }} /></pre>
   </div>;
 }

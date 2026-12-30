@@ -1,3 +1,5 @@
+![CameraJS V2 JavaScript image slider banner](https://raw.githubusercontent.com/malleeshkanna1/camerajs-v2-docs/refs/heads/main/public/images/camera-js-javascript-image-slider-banner.webp)
+
 # CameraJS V2 — latest
 
 Camera V2 is a modern, responsive rework of the original CameraJS by Pixedelic.com. This folder keeps the original files in `../Old/` untouched and contains the dependency-free Vanilla JavaScript library and an interactive React/Vite showcase.
@@ -44,7 +46,7 @@ With only `fx` configured, previous/next and play/pause controls use the built-i
 
 The library is a local npm package in `camera/`, named `@malleeshkanna1/camera-js`. The demo installs it with `"@malleeshkanna1/camera-js": "file:./camera"` and imports its minified entry points. In another project, run `npm i @malleeshkanna1/camera-js`, then import `Camera` from `@malleeshkanna1/camera-js` and the stylesheet from `@malleeshkanna1/camera-js/camera.min.css`. Readable source imports remain available as `@malleeshkanna1/camera-js/camera.js` and `@malleeshkanna1/camera-js/camera.css`. `Camera()` accepts a selector, an element, or an iterable of elements. One target returns one `CameraSlideshow` instance; multiple targets return an array. For script-tag use, load `camera.js` as a module and call `window.Camera.init(element, options)`.
 
-The package default import `@malleeshkanna1/camera-js` resolves to `camera.min.js`; `@malleeshkanna1/camera-js/camera.min.css` provides its minified stylesheet. `npm run build:library` regenerates both files from the readable sources; `npm run build` does this before building the demo.
+The package default import `@malleeshkanna1/camera-js` resolves to `camera.min.js`; `@malleeshkanna1/camera-js/camera.min.css` provides its minified stylesheet. `npm run build:library` regenerates both files from the readable sources and creates `downloads/camerajs-<version>-dist.zip` with `camera.js`, `camera.css`, `camera.min.js`, `camera.min.css`, and `LICENSE`. Package version and shared site links are configured in `env-props.json`. `npm run build` does this before building the demo.
 
 ## Static SEO build
 

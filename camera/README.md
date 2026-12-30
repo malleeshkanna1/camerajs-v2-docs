@@ -1,3 +1,5 @@
+![CameraJS V2 JavaScript image slider banner](https://raw.githubusercontent.com/malleeshkanna1/camerajs-v2-docs/refs/heads/main/public/images/camera-js-javascript-image-slider-banner.webp)
+
 # CameraJS V2
 
 **CameraJS V2** is now available on npm. It is a responsive slideshow rebuilt with Vanilla JavaScript and has no jQuery dependency.

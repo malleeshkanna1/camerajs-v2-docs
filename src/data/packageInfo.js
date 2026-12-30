@@ -1,4 +1,10 @@
-import cameraPackage from '../../camera/package.json';
+import envProps from '../../env-props.json';
 
-export const CAMERA_PACKAGE_VERSION = cameraPackage.version;
-export const CAMERA_CDN_BASE = `https://cdn.jsdelivr.net/npm/${cameraPackage.name}@${CAMERA_PACKAGE_VERSION}`;
+export const SITE_CONFIG = envProps;
+export const CAMERA_PACKAGE_NAME = envProps.packageName;
+export const CAMERA_PACKAGE_VERSION = envProps.packageVersion;
+export const CAMERA_CDN_BASE = envProps.cdnBaseUrlTemplate
+  .replace('{packageName}', envProps.packageName)
+  .replace('{version}', CAMERA_PACKAGE_VERSION);
+export const CAMERA_DOWNLOAD_URL = envProps.downloadUrlTemplate
+  .replace('{version}', CAMERA_PACKAGE_VERSION);
